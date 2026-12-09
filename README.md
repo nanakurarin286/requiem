@@ -80,10 +80,18 @@ Two real integrations, both required for the product to work:
 1. **Onchain data.** Every pool figure — reserve, volume, transactions, candles —
    comes from CoinGecko's Solana onchain endpoints (`network=solana`).
 2. **Onchain anchoring.** The published payload is hashed (sha256, excluding the
-   build timestamp so the digest is reproducible) and written to the Solana
-   cluster as a Memo instruction. The signature is stored next to the report, so
-   a reader can prove the numbers they are looking at are the numbers that were
-   published, at the time they were published.
+   build timestamp so the digest is reproducible) and written as a Memo
+   instruction, so a reader can prove the numbers they are looking at are the
+   numbers that were published.
+
+   Status, stated precisely: the transaction is built, signed, and validated
+   against devnet — the cluster accepts its structure and rejects it only with
+   `InvalidAccountForFee` because the fee payer holds no SOL. As of December 2026
+   the devnet RPC faucet returns `410 Faucet is closed` and `faucet.solana.com`
+   requires a GitHub login, so funding a key is a manual step. **No broadcast
+   signature exists yet**, and nothing on the page pretends otherwise. The code
+   path to broadcast is one flag (`--broadcast`) and is covered by tests up to the
+   cluster boundary.
 
 The digest is deliberately reproducible: three consecutive builds over identical
 data produce the same hash, which is the only way an anchor is worth anything.
@@ -119,11 +127,38 @@ cd web && python3 -m http.server 8099
 
 Open `http://127.0.0.1:8099/index.html`.
 
-To anchor the built payload onchain:
+To run the anchor path:
 
 ```bash
-.venv/bin/python scripts/build_site.py --anchor
+# 1. Create a devnet keypair (writes to ~/.config/solana/requiem-devnet.json)
+.venv/bin/python scripts/devnet_wallet.py
+
+# 2. Fund it. As of December 2026 the RPC faucet returns 410 and
+#    faucet.solana.com requires a GitHub login, so this is a manual step at
+#    https://faucet.solana.com — there is no anonymous CLI airdrop any more.
+
+# 3. Simulate (default): builds, signs, and validates against the cluster
+SOLANA_KEYPAIR=~/.config/solana/requiem-devnet.json \
+  .venv/bin/python scripts/build_site.py --anchor
+
+# 4. Broadcast for real
+SOLANA_KEYPAIR=~/.config/solana/requiem-devnet.json \
+  .venv/bin/python scripts/build_site.py --anchor --broadcast
 ```
+
+**The anchor path is verified up to the cluster boundary, not past it.** The
+transaction is built, signed, and serialised; the local signature verifies; the
+cluster accepts the transaction's structure and rejects it solely with
+`InvalidAccountForFee` because the fee payer holds 0 lamports. No signature has
+been produced onchain from this machine, and the README does not claim one.
+With a funded key the same call with `--broadcast` writes the memo — that step is
+untested here rather than asserted.
+
+The memo written is `<prefix> sha256:<digest>`, where the digest is sha256 over
+the canonical JSON of the report excluding the build timestamp, so three rebuilds
+of identical data produce the same digest. `anchor.verify_onchain(signature)`
+reads a memo back from any cluster with no key at all, which is how a reader
+checks the claim instead of trusting it.
 
 ## Tests
 
@@ -131,7 +166,8 @@ To anchor the built payload onchain:
 .venv/bin/python -m pytest tests/ -q
 ```
 
-Seven tests, each encoding a bug that actually shipped:
+Thirteen tests, all passing, no network and no funds required. Six encode bugs
+that actually shipped:
 
 - A dust pool with one candle must not be ranked.
 - Candle history counts as evidence even when the crawler just met the pool.

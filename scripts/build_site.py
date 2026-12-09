@@ -61,6 +61,11 @@ def pool_rows(connection, limit: int = 60) -> tuple[list[dict], int]:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--anchor", action="store_true", help="also write the digest onchain")
+    parser.add_argument(
+        "--broadcast",
+        action="store_true",
+        help="actually send the anchor transaction instead of simulating it",
+    )
     args = parser.parse_args()
 
     if not UNIVERSE.exists():
@@ -141,8 +146,14 @@ def main() -> int:
         from requiem import anchor
 
         try:
-            result = anchor.anchor(digest, memo_prefix="requiem/site/v1")
-            print(f"anchored {result.signature} (simulated={result.simulated})")
+            result = anchor.anchor(
+                digest,
+                memo_prefix="requiem/site/v1",
+                simulate_only=not args.broadcast,
+            )
+            state = "simulated" if result.simulated else "broadcast"
+            print(f"anchor {state}: {result.signature}")
+            print(f"explorer {result.explorer}")
             if DB.exists():
                 with store.session(DB) as connection:
                     connection.execute(
