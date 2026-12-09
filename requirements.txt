@@ -1,0 +1,6 @@
+# Runtime. The library itself is stdlib-only apart from the Solana signing bits.
+solders==0.29.0
+base58==2.1.1
+
+# Dev
+pytest==9.2.0

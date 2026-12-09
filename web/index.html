@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Requiem — a ledger for the dead</title>
+<style>
+  /* Editorial, not dashboard-kit. Serif display against monospace figures,
+     near-black paper, a single oxidised-red accent used only where something
+     has died. No cards, no rounded corners, no gradient buttons. */
+  :root {
+    --paper: #0d0c0b;
+    --ink: #e8e4dc;
+    --dim: #6f6a62;
+    --rule: #232120;
+    --accent: #a8352a;
+    --accent-dim: #5c1d17;
+    --alive: #6b8f71;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 4rem 2rem 8rem;
+    line-height: 1.55;
+  }
+
+  .mono {
+    font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---- masthead ---- */
+  header {
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 7vw, 4.4rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    font-weight: 400;
+    margin: 0 0 0.6rem;
+  }
+
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .standfirst {
+    color: var(--dim);
+    font-size: 1.02rem;
+    max-width: 52ch;
+    margin: 0;
+  }
+
+  .dateline {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-top: 1.4rem;
+  }
+
+  /* ---- headline number ---- */
+  .lede {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    gap: 3rem;
+    align-items: start;
+    margin-bottom: 4rem;
+    padding-bottom: 3.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  @media (max-width: 780px) {
+    .lede { grid-template-columns: 1fr; gap: 2rem; }
+  }
+
+  .big {
+    font-size: clamp(4.5rem, 15vw, 9rem);
+    line-height: 0.82;
+    letter-spacing: -0.05em;
+    color: var(--accent);
+    margin: 0;
+    font-weight: 400;
+  }
+
+  .big-label {
+    font-size: 0.95rem;
+    color: var(--dim);
+    margin-top: 1.2rem;
+    max-width: 28ch;
+  }
+
+  .lede-copy p {
+    margin: 0 0 1.1rem;
+    font-size: 1.06rem;
+  }
+
+  .lede-copy p + p { margin-top: 0; }
+
+  .lede-copy p:first-child::first-letter {
+    float: left;
+    font-size: 3.4rem;
+    line-height: 0.82;
+    padding: 0.1rem 0.55rem 0 0;
+    color: var(--accent);
+  }
+
+  .lede-copy strong { font-weight: 600; }
+
+  /* ---- sections ---- */
+  section { margin-bottom: 4rem; }
+
+  h2 {
+    font-size: 0.76rem;
+    letter-spacing: 0.19em;
+    text-transform: uppercase;
+    color: var(--dim);
+    font-weight: 400;
+    margin: 0 0 1.8rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  /* ---- distribution bars ---- */
+  .bars { display: flex; flex-direction: column; gap: 0.55rem; }
+
+  .bar-head {
+    display: grid;
+    grid-template-columns: 26ch minmax(80px, 1fr) 6ch 6ch;
+    gap: 0.9rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--dim);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.3rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .bar-head .num { text-align: right; }
+
+  @media (max-width: 620px) {
+    .bar-head { grid-template-columns: 14ch 1fr 5ch; }
+    .bar-head span:last-child { display: none; }
+  }
+
+  .bar-row {
+    display: grid;
+    grid-template-columns: 26ch minmax(80px, 1fr) 6ch 6ch;
+    gap: 0.9rem;
+    align-items: center;
+    font-size: 0.86rem;
+  }
+
+  @media (max-width: 620px) {
+    .bar-row { grid-template-columns: 14ch 1fr 5ch; }
+    .bar-row .pct { display: none; }
+  }
+
+  .bar-track {
+    height: 15px;
+    background: var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .bar-fill {
+    display: block;
+    height: 100%;
+    background: var(--alive);
+    transform-origin: left;
+    animation: grow 0.85s cubic-bezier(0.22, 0.9, 0.25, 1) both;
+  }
+
+  .bar-fill.loss { background: var(--accent); }
+
+  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .bar-row .n { text-align: right; color: var(--ink); }
+  .bar-row .pct { text-align: right; color: var(--dim); }
+  .bar-row .lbl { color: var(--dim); font-size: 0.8rem; }
+
+  /* ---- the ladder ---- */
+  .ladder { width: 100%; display: block; }
+
+  .axis-note {
+    font-size: 0.76rem;
+    color: var(--dim);
+    margin-top: 0.9rem;
+    font-style: italic;
+  }
+
+  /* ---- ledger table ---- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+  }
+
+  th {
+    text-align: left;
+    font-weight: 400;
+    color: var(--dim);
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--ink);
+  }
+
+  th.num { text-align: right; }
+
+  td {
+    padding: 0.62rem 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  td.num { text-align: right; }
+
+  tr.dead td { color: var(--dim); }
+  tr.dead td:first-child::before {
+    content: "† ";
+    color: var(--accent);
+  }
+
+  tr.wounded td:first-child::before {
+    content: "· ";
+    color: var(--accent);
+  }
+
+  td.venue {
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--dim);
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  .score {
+    display: inline-block;
+    width: 46px;
+    height: 4px;
+    background: var(--rule);
+    position: relative;
+    vertical-align: middle;
+  }
+
+  .score-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .score > span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: var(--accent);
+  }
+
+  .score-n {
+    font-size: 0.72rem;
+    color: var(--dim);
+  }
+
+  /* ---- caveat ---- */
+  .caveat {
+    border-left: 2px solid var(--accent);
+    padding: 0.2rem 0 0.2rem 1.3rem;
+    color: var(--dim);
+    font-size: 0.9rem;
+    max-width: 62ch;
+  }
+
+  .caveat strong { color: var(--ink); font-weight: 600; }
+
+  footer {
+    border-top: 1px solid var(--rule);
+    padding-top: 1.6rem;
+    color: var(--dim);
+    font-size: 0.78rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.6rem;
+    justify-content: space-between;
+  }
+
+  a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent-dim); }
+  a:hover { border-bottom-color: var(--accent); }
+
+  .loading { color: var(--dim); font-style: italic; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Every chart is a<br><em>lie of omission.</em></h1>
+  <p class="standfirst">
+    A ledger of what the market actually did to the coins that are still listed
+    — and the pools that are quietly draining right now.
+  </p>
+  <div class="dateline mono" id="dateline">loading…</div>
+</header>
+
+<div class="lede">
+  <div>
+    <p class="big mono" id="headline">—</p>
+    <p class="big-label" id="headline-label">of listed coins lost more than half their value in twelve months</p>
+  </div>
+  <div class="lede-copy" id="lede-copy">
+    <p class="loading">Reading the ledger…</p>
+  </div>
+</div>
+
+<section>
+  <h2>Where the year went</h2>
+  <div class="bar-head">
+    <span>Change over twelve months</span>
+    <span></span>
+    <span class="num">Coins</span>
+    <span class="num">Share</span>
+  </div>
+  <div class="bars" id="bars"></div>
+  <p class="axis-note" id="bars-note"></p>
+</section>
+
+<section>
+  <h2>Survival by market-cap rank</h2>
+  <svg class="ladder" id="ladder" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid meet"></svg>
+  <p class="axis-note">
+    The further down the list, the more of the cohort is gone. Rank is by market
+    cap today, so the bottom rows are where almost nothing survives.
+  </p>
+</section>
+
+<section>
+  <h2>The wounded — Solana pools, worst first</h2>
+  <table id="pools">
+    <thead>
+      <tr>
+        <th>Pool</th>
+        <th>Venue</th>
+        <th class="num">Liquidity</th>
+        <th class="num">Price vs high</th>
+        <th class="num">Days</th>
+        <th class="num">Score</th>
+      </tr>
+    </thead>
+    <tbody><tr><td colspan="6" class="loading">Observing…</td></tr></tbody>
+  </table>
+  <p class="axis-note" id="pools-note"></p>
+</section>
+
+<section>
+  <h2>What this cannot see</h2>
+  <p class="caveat" id="caveat">
+    Reading caveats…
+  </p>
+</section>
+
+<footer>
+  <span>Data by <a href="https://www.coingecko.com/en/api">CoinGecko API</a> · onchain by GeckoTerminal</span>
+  <span class="mono" id="digest">—</span>
+</footer>
+
+<script>
+const fmt = (n) => n == null ? "—" : n.toLocaleString("en-US");
+const pct = (n, d = 1) => n == null ? "—" : (n * 100).toFixed(d) + "%";
+const usd = (n) => {
+  if (n == null) return "—";
+  if (n >= 1e6) return "$" + (n / 1e6).toFixed(2) + "M";
+  if (n >= 1e3) return "$" + (n / 1e3).toFixed(1) + "k";
+  return "$" + n.toFixed(0);
+};
+
+async function load() {
+  let data;
+  try {
+    const response = await fetch("data.json", { cache: "no-store" });
+    data = await response.json();
+  } catch (error) {
+    document.getElementById("lede-copy").innerHTML =
+      '<p class="loading">No data.json yet. Run <code>python scripts/build_site.py</code> first.</p>';
+    return;
+  }
+
+  const s = data.survival.summary;
+
+  document.getElementById("dateline").textContent =
+    `Compiled ${new Date(data.built_at * 1000).toISOString().slice(0, 10)} · ` +
+    `${fmt(s.with_1y_data)} coins measured · ${fmt(data.pools.length)} pools observed`;
+
+  // Headline: the sentence a person repeats.
+  document.getElementById("headline").textContent = pct(s.lost_over_half.share_of_known, 0);
+  document.getElementById("headline-label").textContent =
+    `of the ${fmt(s.with_1y_data)} listed coins with a twelve-month record lost more than half their value.`;
+
+  document.getElementById("lede-copy").innerHTML = `
+    <p>The median listed coin is down <strong>${Math.abs(s.median_change_pct).toFixed(0)}%</strong>
+       over the year. Of the ${fmt(s.with_1y_data)} coins we can measure,
+       <strong>${fmt(s.lost_over_ninety.n)}</strong> lost ninety percent or more.
+       Only <strong>${fmt(s.doubled_or_more.n)}</strong> more than doubled.</p>
+    <p>This is not a market crash. It is the normal state of the market measured
+       without the coins that disappeared from the listing entirely — which makes
+       these numbers a ceiling on survival, not a floor.</p>
+    <p>Meanwhile the top ten names hold <strong>${pct(data.survival.concentration.top_share, 0)}</strong>
+       of all listed market value. The long tail is not a ladder. It is a graveyard
+       with good lighting.</p>
+  `;
+
+  // Distribution bars
+  const bars = document.getElementById("bars");
+  const buckets = Object.entries(s.buckets);
+  const max = Math.max(...buckets.map(([, b]) => b.share_of_known), 0.0001);
+  bars.innerHTML = buckets.map(([key, b]) => {
+    const isLoss = key.startsWith("down");
+    // Linear scaling against the biggest bucket rendered a 0.2% cohort as a
+    // half-pixel sliver, so the chart said nothing about half its rows.
+    // Square-root scaling keeps rank order while keeping small cohorts visible.
+    const width = Math.max((Math.sqrt(b.share_of_known / max)) * 100, 1.5);
+    return `<div class="bar-row">
+      <span class="lbl">${b.label}</span>
+      <span class="bar-track"><span class="bar-fill ${isLoss ? "loss" : ""}"
+        style="width:${width}%; animation-delay:${Math.random() * 0.3}s"></span></span>
+      <span class="n mono">${fmt(b.n)}</span>
+      <span class="pct mono">${pct(b.share_of_known)}</span>
+    </div>`;
+  }).join("");
+
+  document.getElementById("bars-note").textContent =
+    `Shares are of the ${fmt(s.with_1y_data)} coins with a twelve-month figure, ` +
+    `not of all ${fmt(s.total_listed)} listed coins. ${fmt(s.unknown_1y)} had no usable record. ` +
+    "Bar lengths are square-rooted so the smallest cohorts stay visible; order is unchanged, length is not linear.";
+
+  drawLadder(data.survival.ladder.filter((r) => r.with_1y_data > 0));
+
+  // Pool ledger
+  const body = document.querySelector("#pools tbody");
+  if (!data.pools.length) {
+    body.innerHTML = '<tr><td colspan="6" class="loading">No pool with enough history to judge yet.</td></tr>';
+  } else {
+    body.innerHTML = data.pools.slice(0, 24).map((pool) => {
+      const dead = pool.status === "dead";
+      const wounded = pool.status === "wounded";
+      const drawdown = pool.price_drawdown;
+      return `<tr class="${dead ? "dead" : wounded ? "wounded" : ""}">
+        <td>${(pool.name || pool.address.slice(0, 8)).slice(0, 34)}</td>
+        <td class="venue">${pool.dex || "—"}</td>
+        <td class="num mono">${usd(pool.reserve_usd)}</td>
+        <td class="num mono">${drawdown == null ? "—" : (drawdown < 0.005 ? "0%" : "−" + pct(drawdown, 0))}</td>
+        <td class="num mono">${pool.candle_count == null ? "—" : pool.candle_count}</td>
+        <td class="num"><span class="score-wrap"><span class="score"><span style="width:${(pool.coffin_score * 100).toFixed(0)}%"></span></span><span class="score-n mono">${pool.coffin_score.toFixed(2)}</span></span></td>
+      </tr>`;
+    }).join("");
+  }
+
+  document.getElementById("pools-note").textContent =
+    `${data.pools.length} pools had enough candle history to judge; ` +
+    `${fmt(data.pools_unproven)} were seen but rejected for lack of evidence. ` +
+    "A score is a rank of suspicion, not a verdict.";
+
+  document.getElementById("caveat").innerHTML = `
+    <strong>Survivors only.</strong> This audits the coins CoinGecko still lists
+    today and cannot see the ones delisted entirely, so every figure on this page
+    understates the loss. Pool ages are inferred from the oldest candle available,
+    not from a creation date — GeckoTerminal reports a migration timestamp for a
+    large share of Solana pools, and the API refuses candle history past roughly
+    ${data.history_cap_days} days.
+  `;
+
+  document.getElementById("digest").textContent =
+    "sha256 " + data.digest.slice(0, 16) + "…";
+}
+
+function drawLadder(rows) {
+  const svg = document.getElementById("ladder");
+  // Grow the canvas with the number of cohorts. A fixed 300px viewBox for 60
+  // rows put every label on top of the next one, which the first rendering
+  // showed plainly. Height is now derived from row count.
+  const rowH = 13;
+  const padL = 132, padR = 46, padT = 26, padB = 30;
+  const W = 800;
+  const plotH = rows.length * rowH;
+  const H = padT + plotH + padB;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.style.height = `${H}px`;
+
+  const plotW = W - padL - padR;
+  const values = rows.map((r) => r.share_down_90);
+  const maxV = Math.max(...values, 0.01);
+  const scale = maxV * 1.05;
+
+  let out = "";
+  // Percentage ticks used to be drawn at the same x as the rank labels, so the
+  // two sets of text collided — "50%" landed between two rank ranges and read as
+  // a third range. Ticks now sit along the top edge, above the plot.
+  [0, 0.25, 0.5].forEach((tick) => {
+    if (tick > scale) return;
+    const x = padL + (tick / scale) * plotW;
+    out += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + plotH}"
+      stroke="#2c2927" stroke-width="1"/>`;
+    out += `<text x="${x}" y="${padT - 7}" fill="#8a8279" font-size="11"
+      text-anchor="middle" font-family="ui-monospace, monospace">${(tick * 100).toFixed(0)}%</text>`;
+  });
+
+  // State the encoding. An unlabelled horizontal axis is not interpretable, and
+  // this chart's bars are a share, not a count.
+  out += `<text x="${padL}" y="${H - 6}" fill="#6f6a62" font-size="10"
+    text-anchor="start" font-family="ui-monospace, monospace">share of each cohort down 90% or more</text>`;
+  out += `<text x="${W - padR}" y="${H - 6}" fill="#6f6a62" font-size="10"
+    text-anchor="end" font-family="ui-monospace, monospace">${rows.length} cohorts</text>`;
+
+  const barH = Math.max(3, rowH - 4);
+  rows.forEach((row, index) => {
+    const y = padT + index * rowH;
+    const w = (row.share_down_90 / scale) * plotW;
+    out += `<rect x="${padL}" y="${y}" width="${Math.max(w, 0.8)}" height="${barH}"
+      fill="#a8352a" opacity="${0.3 + 0.6 * (row.share_down_90 / maxV)}"/>`;
+    // Label every fourth cohort; with rowH at 11px, labelling each row would
+    // reintroduce the collision this rewrite exists to fix.
+    if (index % 4 === 0) {
+      const label = row.label.replace("rank ", "").replace("-", "–");
+      out += `<text x="${padL - 12}" y="${y + barH - 1}" fill="#8a8279" font-size="10.5"
+        text-anchor="end" font-family="ui-monospace, monospace">${label}</text>`;
+    }
+  });
+
+  svg.innerHTML = out;
+}
+
+load();
+</script>
+</body>
+</html>
