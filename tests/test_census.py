@@ -210,3 +210,67 @@ def test_single_snapshot_reports_no_span(build_site, conn):
     assert span == 0.0
     assert gap == 0.0
     assert cadence == 0.0
+
+
+# A real GeckoTerminal payload, trimmed. Price carries enough digits that two
+# distinct reads never collide, so equality here means the same response.
+def pool_payload(address="A", reserve="1000.5", price="0.000012345678901234",
+                 vol="662.3977314608", buys=4, sells=3):
+    return {
+        "attributes": {
+            "address": address,
+            "reserve_in_usd": reserve,
+            "base_token_price_usd": price,
+            "fdv_usd": "5000000.0",
+            "market_cap_usd": "4000000.0",
+            "pool_created_at": "2026-11-01T00:00:00Z",
+            "volume_usd": {"h24": vol},
+            "transactions": {"h24": {"buys": buys, "sells": sells}},
+        },
+        "relationships": {
+            "base_token": {"data": {"id": "solana_" + address}},
+            "quote_token": {"data": {"id": "solana_SO11111111111111111111111111111111111111112"}},
+            "dex": {"data": {"id": "orca"}},
+        },
+    }
+
+
+def test_identical_payload_does_not_create_a_second_snapshot(conn):
+    """Replaying the HTTP cache must not be recorded as a fresh measurement.
+
+    The crawler serves from its file cache inside the TTL window, so two runs a
+    minute apart hand `record_pool` the same bytes. Storing both produced two
+    observation instants 59 seconds apart with zero differing rows, and the page
+    then published a cadence that described the cache rather than the market.
+    """
+    store.record_pool(conn, pool_payload(), now=1_000)
+    store.record_pool(conn, pool_payload(), now=1_059)
+    conn.commit()
+
+    instants = [r[0] for r in conn.execute("SELECT taken_at FROM snapshots ORDER BY taken_at")]
+    assert instants == [1_000], "cached payload was stored as a new observation"
+
+
+def test_a_genuinely_changed_reading_is_still_recorded(conn):
+    """Dedupe must not swallow real change: one field moving is enough."""
+    store.record_pool(conn, pool_payload(reserve="1000.5"), now=1_000)
+    store.record_pool(conn, pool_payload(reserve="980.25"), now=1_059)
+    store.record_pool(conn, pool_payload(reserve="980.25", buys=5), now=1_120)
+    conn.commit()
+
+    instants = [r[0] for r in conn.execute("SELECT taken_at FROM snapshots ORDER BY taken_at")]
+    assert instants == [1_000, 1_059, 1_120]
+
+
+def test_observation_span_ignores_cached_replays(build_site, conn):
+    """The published cadence must come from real reads, end to end."""
+    store.record_pool(conn, pool_payload(), now=2_000)
+    store.record_pool(conn, pool_payload(), now=2_030)          # cache replay
+    store.record_pool(conn, pool_payload(reserve="999.0"), now=3_600)
+    conn.commit()
+
+    span, gap, samples, cadence = build_site.observation_window(conn)
+
+    assert samples == 2, "cached replay counted as an observation"
+    assert span == pytest.approx(1600 / 3600, abs=0.01)
+    assert cadence == pytest.approx(1600 / 3600, abs=0.01)

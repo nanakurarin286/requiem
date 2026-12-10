@@ -312,6 +312,29 @@ def record_pool(connection: sqlite3.Connection, pool: dict, now: int | None = No
             ),
         )
 
+    # A snapshot is evidence that the pool was measured at a moment. Writing one
+    # from a cached payload is not a measurement, and the crawler replays its HTTP
+    # cache inside the TTL window: two runs 59 seconds apart inserted 220 identical
+    # rows, byte for byte, and the page then reported an observation density that
+    # described the file system rather than the market. Price carries ~15
+    # significant digits, so an unchanged reserve/price/volume/tx tuple is the same
+    # payload, not the same market. Identical readings are therefore not stored,
+    # which keeps `taken_at` meaning "a fresh observation happened here".
+    previous = connection.execute(
+        """
+        SELECT reserve_usd, price_usd, vol_h24, tx_h24
+        FROM snapshots WHERE address = ? ORDER BY taken_at DESC LIMIT 1
+        """,
+        (address,),
+    ).fetchone()
+    if previous is not None and (
+        previous["reserve_usd"],
+        previous["price_usd"],
+        previous["vol_h24"],
+        previous["tx_h24"],
+    ) == (reserve, price, _float(volume.get("h24")), total_tx):
+        return address
+
     connection.execute(
         """
         INSERT INTO snapshots (address, taken_at, reserve_usd, price_usd, vol_h24, tx_h24, status)
