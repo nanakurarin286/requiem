@@ -32,30 +32,77 @@ WEB = ROOT / "web"
 # Measured, not assumed: candles stop at ~183 days on the free tier.
 HISTORY_CAP_DAYS = 183
 
+# The score separates cleanly above 0.15 (top of the ranking) and then goes flat:
+# 53 pools sit inside a 0.076-0.084 band where the only lit component is `dust`,
+# i.e. the score is a proxy for "there is almost nothing left in this pool" and
+# not independent evidence of death. Publishing that band as a ranking would
+# dress up one weak measurement as fifty-three findings. Pools below the floor
+# are counted on the page, not ranked, and the number is stated so a reader can
+# see how much of the list is being withheld and why.
+POOL_SCORE_FLOOR = 0.10
 
-def pool_rows(connection, limit: int = 60) -> tuple[list[dict], int]:
-    """Rank pools by suspicion, but only those the data can actually support.
 
-    Returns (ranked, unproven_count). The count is surfaced rather than hidden:
-    a reader deserves to know how many pools were seen and rejected for lack of
-    evidence, because that number is the honest size of the blind spot.
+def pool_rows(connection, limit: int = 60) -> tuple[list[dict], dict]:
+    """Rank pools by suspicion, and account for every pool in the census.
+
+    Returns (ranked, counts). The counts exist because the page prints a
+    reconciliation, and a reconciliation that does not add up is worse than no
+    number at all — a reader who checks 220 minus 201 and gets 19 while the
+    table shows 16 has caught the page lying.
+
+    Three earlier versions got this wrong in different ways:
+      1. `WHERE reserve_usd IS NOT NULL OR peak_reserve_usd IS NOT NULL` silently
+         dropped pools that had no reserve reading at all (manifest pools), so
+         they vanished from every count on the page.
+      2. `LIMIT limit * 4` on the candidate rows meant the ranked list was drawn
+         from an arbitrary subset, so the count of rejections was really "of the
+         first N by reserve" and not "of the census".
+      3. The ranked list was capped at `limit` with no record that it had been
+         cut, so 163 eligible pools were reported as 16 with no explanation.
+
+    Now every pool is classified into exactly one bucket, and all four buckets
+    are returned so the page can print them and have them sum.
     """
+    total = connection.execute("SELECT COUNT(*) AS c FROM pools").fetchone()["c"]
+
     rows = connection.execute(
-        """
-        SELECT * FROM pools
-        WHERE reserve_usd IS NOT NULL OR peak_reserve_usd IS NOT NULL
-        ORDER BY COALESCE(reserve_usd, 0) ASC
-        LIMIT ?
-        """,
-        (limit * 4,),
+        "SELECT * FROM pools ORDER BY COALESCE(reserve_usd, 0) ASC"
     ).fetchall()
 
-    verdicts = [signals.evaluate(row) for row in rows]
-    ranked = [v for v in verdicts if v.status != "unproven"]
-    unproven = len(verdicts) - len(ranked)
+    no_data = [r for r in rows if r["reserve_usd"] is None and r["peak_reserve_usd"] is None]
+    scored = [r for r in rows if not (r["reserve_usd"] is None and r["peak_reserve_usd"] is None)]
 
-    ranked.sort(key=lambda v: v.coffin_score, reverse=True)
-    return [v.as_dict() for v in ranked[:limit]], unproven
+    verdicts = [signals.evaluate(row) for row in scored]
+    rankable_all = [v for v in verdicts if v.status != "unproven"]
+    unproven = len(verdicts) - len(rankable_all)
+
+    rankable_all.sort(key=lambda v: v.coffin_score, reverse=True)
+    ranked = [v for v in rankable_all if v.coffin_score >= POOL_SCORE_FLOOR]
+    below_floor = len(rankable_all) - len(ranked)
+    shown = ranked[:limit]
+
+    counts = {
+        "censused": total,
+        "no_reserve_data": len(no_data),
+        "no_reserve_names": sorted({r["name"] for r in no_data}),
+        "unproven": unproven,
+        "rankable": len(rankable_all),
+        "below_floor": below_floor,
+        "floor": POOL_SCORE_FLOOR,
+        "shown": len(shown),
+        "truncated": len(ranked) - len(shown),
+        "limit": limit,
+    }
+
+    assert (
+        counts["no_reserve_data"] + counts["unproven"] + counts["rankable"] == total
+    ), f"pool census does not reconcile: {counts}"
+    assert (
+        counts["shown"] + counts["truncated"] + counts["below_floor"] + counts["unproven"]
+        + counts["no_reserve_data"] == total
+    ), f"pool display does not reconcile: {counts}"
+
+    return [v.as_dict() for v in shown], counts
 
 
 def main() -> int:
@@ -78,13 +125,14 @@ def main() -> int:
     connection_counts = {}
     pools: list[dict] = []
     unproven = 0
+    pool_census: dict = {}
     observation_hours = 0
     today_counts = {}
 
     if DB.exists():
         with store.session(DB) as connection:
             connection_counts = store.counts(connection)
-            pools, unproven = pool_rows(connection)
+            pools, pool_census = pool_rows(connection)
             if pools:
                 oldest = connection.execute(
                     "SELECT MIN(first_seen) AS first, MAX(last_seen) AS last FROM pools"
@@ -98,7 +146,7 @@ def main() -> int:
         "built_at_iso": datetime.fromtimestamp(now, timezone.utc).isoformat(),
         "survival": report,
         "pools": pools,
-        "pools_unproven": unproven,
+        "pool_census": pool_census,
         "observation_hours": observation_hours,
         "history_cap_days": HISTORY_CAP_DAYS,
         "censused": connection_counts,

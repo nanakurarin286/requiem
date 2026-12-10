@@ -3,578 +3,1259 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Requiem — a ledger for the dead</title>
+<title>Requiem: what happened to the coins still listed</title>
+<meta name="description" content="A survival audit of the 15,228 coins CoinGecko still lists. Three in four of those with a year of history lost more than half their value.">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
-  /* Editorial, not dashboard-kit. Serif display against monospace figures,
-     near-black paper, a single oxidised-red accent used only where something
-     has died. No cards, no rounded corners, no gradient buttons. */
-  :root {
-    --paper: #0d0c0b;
-    --ink: #e8e4dc;
-    --dim: #6f6a62;
-    --rule: #232120;
-    --accent: #a8352a;
-    --accent-dim: #5c1d17;
-    --alive: #6b8f71;
+/*
+  DIRECTION
+  ---------
+  The subject is a mortality table, so the page is set like one: newsprint
+  stock, actuarial columns, hairlines that separate cohorts rather than
+  decorate sections. The rows are the data, so the rows are the design.
+
+  Three deliberate departures from what this kind of page usually gets. The
+  paper is a mid-tone newsprint, not cream card stock and not a near-black
+  terminal. The display face is Newsreader, a serif with a real text cut, set
+  at optical size so paragraphs read rather than shout. Small caps and tracked
+  labels are avoided entirely, and monospace appears only where a machine
+  string is the actual content: the digest, the pool addresses, the four
+  figures that need tabular alignment.
+
+  One block is allowed to be loud: the coverage ladder, where the record of the
+  market thins out as you walk down the ranking. Everything else stays quiet so
+  that block reads as the argument it is.
+*/
+
+:root {
+  --paper: #e9e6dc;
+  --paper-raised: #f1eee5;
+  --ink: #14120d;
+  --ink-soft: #453f34;
+  --ink-faint: #605a4b;
+  --rule: #c9c2b0;
+  --rule-soft: #d8d2c1;
+  --dead: #7d3520;
+  --flat: #b8ae94;
+  --live: #4f6152;
+
+  --serif: "Newsreader", "Iowan Old Style", Palatino, Georgia, serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Paper grain was drawn as a repeating hairline every 27px, which did not line
+   up with the 27.2px text baseline, so the rules cut through the middle of
+   words and read as accidental underlines. A texture that has to be explained
+   away is worse than none, so this is a very low-contrast noise-free tint
+   instead: it sets the stock without crossing the type. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(255, 255, 255, 0.34), transparent 60%),
+    radial-gradient(100% 80% at 100% 100%, rgba(20, 18, 13, 0.05), transparent 55%);
+}
+
+.sheet {
+  position: relative;
+  z-index: 1;
+  max-width: 74rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.1rem, 4vw, 3.4rem) 5rem;
+}
+
+/* ---------------------------------------------------------------- masthead */
+
+.masthead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 1.9rem 0 1.05rem;
+  border-bottom: 2px solid var(--ink);
+}
+
+.wordmark {
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+.masthead .issue {
+  font-size: 0.86rem;
+  color: var(--ink-faint);
+  font-style: italic;
+}
+
+/* -------------------------------------------------------------------- lede */
+
+.lede {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: clamp(1.6rem, 5vw, 4.5rem);
+  align-items: end;
+  padding: clamp(2.3rem, 6vw, 4.4rem) 0 clamp(1.9rem, 4vw, 2.8rem);
+}
+
+h1 {
+  font-size: clamp(2.02rem, 4.85vw, 3.7rem);
+  line-height: 1.045;
+  font-weight: 400;
+  letter-spacing: -0.013em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* The statistic is the loudest thing on the page, so it is set as a display
+   line of its own rather than bolded inside a sentence. Bolding it inline
+   split the phrase across a line break at every width I tried, which turned
+   the one number that matters into a two-part stumble. */
+.h1-figure {
+  display: block;
+  color: var(--dead);
+  font-size: clamp(2.9rem, 8.6vw, 6.2rem);
+  line-height: 0.94;
+  letter-spacing: -0.028em;
+  font-variant-numeric: lining-nums;
+  margin-bottom: 0.16em;
+}
+
+.h1-rest {
+  display: block;
+  max-width: 30ch;
+  font-size: clamp(1.18rem, 2.5vw, 1.72rem);
+  line-height: 1.26;
+  letter-spacing: -0.006em;
+  color: var(--ink-soft);
+}
+
+.dek {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+  max-width: 38ch;
+  text-wrap: pretty;
+  text-align: left;
+  hyphens: none;
+}
+
+@media (max-width: 880px) {
+  .lede { grid-template-columns: 1fr; align-items: start; gap: 1.4rem; }
+}
+
+/* ------------------------------------------------------------ pull figures
+
+   These were four tiles in a row, which is the KPI strip every generated
+   dashboard ships with and the reason the page still read as templated even
+   when the type was right. A mortality table does not put its findings in
+   boxes; it rules them into lines. So each figure is now a line of its own:
+   the finding written out as prose on the left, the number right-aligned
+   against a tabular column on the right, hairline between. The numbers line up
+   vertically because they are the same kind of thing, which is the only reason
+   the column exists.
+*/
+
+.figures {
+  padding: 0.35rem 0 0;
+  border-top: 1px solid var(--ink);
+  margin-bottom: clamp(2.5rem, 5vw, 3.9rem);
+}
+
+.figure {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.figure .caption {
+  font-size: 0.965rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  max-width: 46ch;
+  text-wrap: pretty;
+}
+
+.figure .value {
+  font-size: clamp(1.32rem, 2.5vw, 1.6rem);
+  line-height: 1;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.figure .value.dead { color: var(--dead); }
+
+@media (max-width: 560px) {
+  .figure {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
   }
+  .figure .value { order: -1; }
+}
 
-  * { box-sizing: border-box; }
+/* ---------------------------------------------------------------- sections */
 
-  html, body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    -webkit-font-smoothing: antialiased;
+section { margin-bottom: clamp(2.9rem, 6vw, 4.8rem); }
+
+h2 {
+  font-size: clamp(1.28rem, 2.25vw, 1.58rem);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.008em;
+  margin: 0 0 0.5rem;
+}
+
+.standfirst {
+  margin: 0 0 1.8rem;
+  max-width: 62ch;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+  line-height: 1.62;
+  text-wrap: pretty;
+}
+
+.standfirst code {
+  font-family: var(--mono);
+  font-size: 0.84em;
+  background: rgba(20, 18, 13, 0.055);
+  padding: 0.05em 0.3em;
+}
+
+/* --------------------------------------------------------- the ladder block
+
+   Encoding, and why it changed. The first version drew two pale 3px bars at
+   about 1.2:1 contrast, so the central claim of the page (that most of this
+   market cannot be seen) was drawn in the faintest ink available. Worse, the
+   two metrics sat in separate bars, so the reader had to hold one against the
+   other in their head.
+
+   Now each row is one track whose full width is the whole cohort, split three
+   ways: solid rust for coins that fell 90% or more, muted ink for coins with a
+   year of history that did better than that, and blank paper for coins with no
+   record at all. A shorter filled bar means more missing, which is the point.
+   The blank is bounded by a hairline so it reads as absence rather than as a
+   bar that happens to stop.
+*/
+
+.ladder-block {
+  --ledger: 5.9rem minmax(0, 1fr) 4.1rem;
+  border-top: 2px solid var(--ink);
+  padding: 0.9rem 0 0;
+}
+
+/* The table is 62 rows, which is two screens of near-identical hairlines: the
+   trend is real and completely invisible at that length. The curve states the
+   same thing in one look, and the table stays underneath as the evidence a
+   reader can check row by row. The curve is drawn from the same array, so the
+   two cannot drift apart. */
+.curve {
+  margin: 0 0 1.6rem;
+}
+
+.curve svg {
+  display: block;
+  width: 100%;
+  height: clamp(120px, 15vw, 190px);
+  overflow: visible;
+}
+
+.curve .grid-line {
+  stroke: var(--rule);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.curve .baseline {
+  stroke: var(--ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.curve .area {
+  fill: rgba(125, 53, 32, 0.13);
+}
+
+.curve .line {
+  fill: none;
+  stroke: var(--dead);
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.curve .line.tail {
+  stroke-dasharray: 4 3;
+  stroke: var(--ink-faint);
+}
+
+.curve .axis-label {
+  font-family: var(--serif);
+  font-size: 12px;
+  fill: var(--ink-faint);
+}
+
+.curve .axis-label.end { text-anchor: end; }
+
+.curve figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.815rem;
+  line-height: 1.5;
+  color: var(--ink-faint);
+  max-width: 74ch;
+}
+
+.curve .endnote {
+  font-family: var(--serif);
+  font-size: 11.5px;
+  fill: var(--dead);
+}
+
+.ladder-head {
+  display: grid;
+  grid-template-columns: var(--ledger);
+  gap: 0.85rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 0.7rem;
+  font-size: 0.78rem;
+  color: var(--ink-faint);
+}
+
+/* Sixty-two rows in one column is 2,000px of table, which no reader scans.
+   Two columns of 31 keeps every row visible in about a screen, in reading
+   order left column then right, and the hairlines still line up because both
+   columns share the same row rhythm. */
+.ledger-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(31, auto);
+  grid-auto-flow: column;
+  gap: 0 clamp(1.6rem, 3.5vw, 3rem);
+}
+
+@media (max-width: 820px) {
+  .ledger-grid {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
   }
+}
 
-  body {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 4rem 2rem 8rem;
-    line-height: 1.55;
+.ladder-head span:nth-child(2) { text-align: left; }
+.ladder-head span:nth-child(3) { text-align: right; }
+
+.cohort {
+  display: grid;
+  grid-template-columns: var(--ledger);
+  gap: 0.85rem;
+  align-items: center;
+  padding: 0.34rem 0;
+}
+
+.cohort + .cohort { border-top: 1px solid var(--rule-soft); }
+
+.cohort .rank {
+  font-size: 0.785rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* The track is the cohort. Segments are laid out with flex-grow so the widths
+   are proportional to counts without any arithmetic in the template. */
+.track-full {
+  display: flex;
+  height: 11px;
+  outline: 1px solid rgba(20, 18, 13, 0.16);
+  outline-offset: -1px;
+  background: transparent;
+}
+
+.track-full b {
+  display: block;
+  height: 100%;
+  flex-grow: var(--n);
+  min-width: 0;
+}
+
+.track-full .seg-dead { background: var(--dead); }
+.track-full .seg-live { background: #9aa89b; }
+
+/* Absent coins are drawn, not omitted. Three earlier attempts failed: a bar
+   that simply stopped read as a small value, a 2px hatch moired into grey
+   texture at this size, and the hairline outline was too weak to register.
+   What works is a loose diagonal at 4px spacing in a warm grey: it reads as
+   ruled-out space, not as ink. */
+.track-full .seg-none {
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(20, 18, 13, 0.30) 0 1px,
+    transparent 1px 5px
+  );
+  background-color: rgba(241, 238, 229, 0.85);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .track-full b {
+    animation: unfurl 620ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+    animation-delay: var(--delay, 0ms);
+    transform-origin: left center;
   }
-
-  .mono {
-    font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
-    font-variant-numeric: tabular-nums;
+  @keyframes unfurl {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
   }
+}
 
-  /* ---- masthead ---- */
-  header {
-    border-bottom: 1px solid var(--ink);
-    padding-bottom: 1.5rem;
-    margin-bottom: 3.5rem;
-  }
+.cohort .median {
+  font-size: 0.815rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--dead);
+  font-weight: 500;
+}
 
-  h1 {
-    font-size: clamp(2.6rem, 7vw, 4.4rem);
-    line-height: 0.95;
-    letter-spacing: -0.03em;
-    font-weight: 400;
-    margin: 0 0 0.6rem;
-  }
+.cohort .median.up { color: var(--live); }
 
-  h1 em {
-    font-style: italic;
-    color: var(--accent);
-  }
+.ledger-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  margin: 0 0 0.55rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--ink);
+  font-size: 0.795rem;
+  color: var(--ink-faint);
+}
 
-  .standfirst {
-    color: var(--dim);
-    font-size: 1.02rem;
-    max-width: 52ch;
-    margin: 0;
-  }
+.ledger-key span { display: inline-flex; align-items: center; gap: 0.45rem; }
 
-  .dateline {
-    font-size: 0.72rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--dim);
-    margin-top: 1.4rem;
-  }
+.ledger-key .ledger-scale {
+  margin-left: auto;
+  font-style: italic;
+  color: var(--ink-faint);
+}
 
-  /* ---- headline number ---- */
-  .lede {
+.swatch {
+  width: 17px;
+  height: 11px;
+  display: inline-block;
+  background: var(--dead);
+  outline: 1px solid rgba(20, 18, 13, 0.16);
+  outline-offset: -1px;
+}
+
+.swatch.live { background: #9aa89b; }
+
+.swatch.none {
+  background-image: repeating-linear-gradient(
+    45deg, rgba(20, 18, 13, 0.30) 0 1px, transparent 1px 5px
+  );
+  background-color: rgba(241, 238, 229, 0.85);
+}
+
+@media (max-width: 640px) {
+  .ladder-block { --ledger: 3.5rem minmax(0, 1fr) 3.9rem; }
+  .ladder-head span:nth-child(3),
+  .cohort .seen-pct { display: none; }
+}
+
+/* ------------------------------------------------------------ distribution */
+
+.buckets-bar {
+  display: flex;
+  height: 32px;
+  margin-bottom: 0.55rem;
+  border: 1px solid rgba(20, 18, 13, 0.18);
+}
+
+.buckets-bar b {
+  display: block;
+  height: 100%;
+  flex: 1 1 0;
+  min-width: 1px;
+}
+
+.buckets-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr));
+  gap: 0 2.4rem;
+  margin-top: 1.2rem;
+  font-size: 0.86rem;
+}
+
+.bucket {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.29rem 0;
+  border-bottom: 1px solid var(--rule-soft);
+}
+
+.bucket .label { color: var(--ink-soft); }
+
+.bucket .n {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.bucket .n small { color: var(--ink-faint); font-size: 0.82em; }
+
+/* ------------------------------------------------------------------- pools */
+
+table.pools {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+table.pools thead th {
+  text-align: right;
+  font-weight: 400;
+  font-size: 0.77rem;
+  color: var(--ink-faint);
+  padding: 0 0 0.45rem;
+  border-bottom: 1px solid var(--ink);
+  white-space: nowrap;
+}
+
+table.pools thead th:first-child { text-align: left; }
+
+table.pools tbody tr { border-bottom: 1px solid var(--rule-soft); }
+
+table.pools td {
+  padding: 0.6rem 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  vertical-align: baseline;
+}
+
+table.pools td:first-child { text-align: left; }
+
+table.pools .pool-name { font-weight: 500; }
+
+table.pools .pool-meta {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.67rem;
+  color: var(--ink-faint);
+  word-break: break-all;
+}
+
+.status { white-space: nowrap; }
+.status.wounded { color: var(--dead); }
+.status.dying { color: var(--dead); font-weight: 600; }
+.status.alive { color: var(--live); }
+.status.unknown { color: var(--ink-faint); }
+
+td.dd { color: var(--dead); }
+
+.pool-note {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-faint);
+  font-style: italic;
+  margin-top: 0.1rem;
+}
+
+@media (max-width: 700px) {
+  table.pools thead { display: none; }
+  table.pools tbody tr {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-    gap: 3rem;
-    align-items: start;
-    margin-bottom: 4rem;
-    padding-bottom: 3.5rem;
-    border-bottom: 1px solid var(--rule);
+    grid-template-columns: 1fr auto;
+    gap: 0.1rem 1rem;
+    padding: 0.65rem 0;
   }
+  table.pools td { padding: 0; }
+  table.pools td:first-child { grid-column: 1 / -1; }
+}
 
-  @media (max-width: 780px) {
-    .lede { grid-template-columns: 1fr; gap: 2rem; }
-  }
+/* ------------------------------------------------------------------ limits */
 
-  .big {
-    font-size: clamp(4.5rem, 15vw, 9rem);
-    line-height: 0.82;
-    letter-spacing: -0.05em;
-    color: var(--accent);
-    margin: 0;
-    font-weight: 400;
-  }
+.limits {
+  border-top: 2px solid var(--ink);
+  padding-top: 1.4rem;
+}
 
-  .big-label {
-    font-size: 0.95rem;
-    color: var(--dim);
-    margin-top: 1.2rem;
-    max-width: 28ch;
-  }
+.limits ul {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.8rem;
+  max-width: 68ch;
+}
 
-  .lede-copy p {
-    margin: 0 0 1.1rem;
-    font-size: 1.06rem;
-  }
+.limits li {
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  padding-left: 1.05rem;
+  position: relative;
+}
 
-  .lede-copy p + p { margin-top: 0; }
+.limits li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 6px;
+  height: 1px;
+  background: var(--dead);
+}
 
-  .lede-copy p:first-child::first-letter {
-    float: left;
-    font-size: 3.4rem;
-    line-height: 0.82;
-    padding: 0.1rem 0.55rem 0 0;
-    color: var(--accent);
-  }
+.limits li strong { color: var(--ink); font-weight: 600; }
 
-  .lede-copy strong { font-weight: 600; }
+/* ------------------------------------------------------------------ footer */
 
-  /* ---- sections ---- */
-  section { margin-bottom: 4rem; }
+footer {
+  border-top: 1px solid var(--rule);
+  padding-top: 1.3rem;
+  display: grid;
+  gap: 0.7rem;
+  font-size: 0.81rem;
+  color: var(--ink-faint);
+}
 
-  h2 {
-    font-size: 0.76rem;
-    letter-spacing: 0.19em;
-    text-transform: uppercase;
-    color: var(--dim);
-    font-weight: 400;
-    margin: 0 0 1.8rem;
-    padding-bottom: 0.6rem;
-    border-bottom: 1px solid var(--rule);
-  }
+footer .source-line {
+  display: block;
+  max-width: 96ch;
+  line-height: 1.55;
+}
 
-  /* ---- distribution bars ---- */
-  .bars { display: flex; flex-direction: column; gap: 0.55rem; }
+footer .source-line code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+  background: rgba(20, 18, 13, 0.055);
+  padding: 0.03em 0.28em;
+}
 
-  .bar-head {
-    display: grid;
-    grid-template-columns: 26ch minmax(80px, 1fr) 6ch 6ch;
-    gap: 0.9rem;
-    font-size: 0.62rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--dim);
-    padding-bottom: 0.5rem;
-    margin-bottom: 0.3rem;
-    border-bottom: 1px solid var(--rule);
-  }
+footer a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule);
+}
 
-  .bar-head .num { text-align: right; }
+footer a:hover { border-bottom-color: var(--ink-soft); }
 
-  @media (max-width: 620px) {
-    .bar-head { grid-template-columns: 14ch 1fr 5ch; }
-    .bar-head span:last-child { display: none; }
-  }
+.provenance .digest {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.71rem;
+  color: var(--ink-soft);
+  word-break: break-all;
+  user-select: all;
+}
 
-  .bar-row {
-    display: grid;
-    grid-template-columns: 26ch minmax(80px, 1fr) 6ch 6ch;
-    gap: 0.9rem;
-    align-items: center;
-    font-size: 0.86rem;
-  }
+.provenance .note {
+  display: block;
+  margin-top: 0.3rem;
+  max-width: 72ch;
+  line-height: 1.5;
+}
 
-  @media (max-width: 620px) {
-    .bar-row { grid-template-columns: 14ch 1fr 5ch; }
-    .bar-row .pct { display: none; }
-  }
+/* The census ledger. It exists so a reader can add the column up and get the
+   total, which is the only defence against a page that quietly drops rows. */
+.census {
+  margin-top: 1.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--ink);
+}
 
-  .bar-track {
-    height: 15px;
-    background: var(--rule);
-    position: relative;
-    overflow: hidden;
-  }
+.census h3 {
+  margin: 0 0 0.6rem;
+  font-size: 0.79rem;
+  font-weight: 400;
+  color: var(--ink-faint);
+}
 
-  .bar-fill {
-    display: block;
-    height: 100%;
-    background: var(--alive);
-    transform-origin: left;
-    animation: grow 0.85s cubic-bezier(0.22, 0.9, 0.25, 1) both;
-  }
+.census-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1.2rem;
+  align-items: baseline;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid var(--rule-soft);
+  font-size: 0.845rem;
+}
 
-  .bar-fill.loss { background: var(--accent); }
+.census-row.fit { border-bottom: 1px solid var(--ink); }
 
-  @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.census-row .what { color: var(--ink-soft); }
 
-  .bar-row .n { text-align: right; color: var(--ink); }
-  .bar-row .pct { text-align: right; color: var(--dim); }
-  .bar-row .lbl { color: var(--dim); font-size: 0.8rem; }
+.census-row .what em {
+  font-style: normal;
+  color: var(--ink-faint);
+}
 
-  /* ---- the ladder ---- */
-  .ladder { width: 100%; display: block; }
+.census-row .n {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
 
-  .axis-note {
-    font-size: 0.76rem;
-    color: var(--dim);
-    margin-top: 0.9rem;
-    font-style: italic;
-  }
+.census-row.fit .n { font-weight: 600; }
 
-  /* ---- ledger table ---- */
-  table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 0.83rem;
-  }
+:focus-visible {
+  outline: 2px solid var(--dead);
+  outline-offset: 3px;
+}
 
-  th {
-    text-align: left;
-    font-weight: 400;
-    color: var(--dim);
-    font-size: 0.68rem;
-    letter-spacing: 0.13em;
-    text-transform: uppercase;
-    padding: 0.5rem 0.6rem;
-    border-bottom: 1px solid var(--ink);
-  }
-
-  th.num { text-align: right; }
-
-  td {
-    padding: 0.62rem 0.6rem;
-    border-bottom: 1px solid var(--rule);
-  }
-
-  td.num { text-align: right; }
-
-  tr.dead td { color: var(--dim); }
-  tr.dead td:first-child::before {
-    content: "† ";
-    color: var(--accent);
-  }
-
-  tr.wounded td:first-child::before {
-    content: "· ";
-    color: var(--accent);
-  }
-
-  td.venue {
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    color: var(--dim);
-    font-family: ui-monospace, "SF Mono", Menlo, monospace;
-  }
-
-  .score {
-    display: inline-block;
-    width: 46px;
-    height: 4px;
-    background: var(--rule);
-    position: relative;
-    vertical-align: middle;
-  }
-
-  .score-wrap {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .score > span {
-    position: absolute;
-    inset: 0 auto 0 0;
-    background: var(--accent);
-  }
-
-  .score-n {
-    font-size: 0.72rem;
-    color: var(--dim);
-  }
-
-  /* ---- caveat ---- */
-  .caveat {
-    border-left: 2px solid var(--accent);
-    padding: 0.2rem 0 0.2rem 1.3rem;
-    color: var(--dim);
-    font-size: 0.9rem;
-    max-width: 62ch;
-  }
-
-  .caveat strong { color: var(--ink); font-weight: 600; }
-
-  footer {
-    border-top: 1px solid var(--rule);
-    padding-top: 1.6rem;
-    color: var(--dim);
-    font-size: 0.78rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.6rem;
-    justify-content: space-between;
-    align-items: flex-start;
-  }
-
-  /* The digest is the verifiable part of the page, so it gets its own row at
-     the same weight as the attribution and is selectable in full — a truncated
-     hash cannot be checked against anything. */
-  .provenance {
-    display: flex;
-    flex-direction: column;
-    gap: 0.28rem;
-    align-items: flex-end;
-    max-width: 100%;
-  }
-
-  .provenance .mono {
-    font-size: 0.72rem;
-    color: var(--muted, var(--dim));
-    word-break: break-all;
-    user-select: all;
-  }
-
-  .provenance #digest-note {
-    font-size: 0.7rem;
-    opacity: 0.7;
-    letter-spacing: 0.01em;
-  }
-
-  @media (max-width: 640px) {
-    .provenance { align-items: flex-start; }
-  }
-
-  a { color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--accent-dim); }
-  a:hover { border-bottom-color: var(--accent); }
-
-  .loading { color: var(--dim); font-style: italic; }
+.failure {
+  border: 1px solid var(--dead);
+  padding: 1rem 1.2rem;
+  margin: 2rem 0;
+  font-size: 0.94rem;
+  color: var(--ink);
+}
 </style>
 </head>
 <body>
+<div class="sheet">
 
-<header>
-  <h1>Every chart is a<br><em>lie of omission.</em></h1>
-  <p class="standfirst">
-    A ledger of what the market actually did to the coins that are still listed
-    — and the pools that are quietly draining right now.
-  </p>
-  <div class="dateline mono" id="dateline">loading…</div>
-</header>
+  <header class="masthead">
+    <span class="wordmark">Requiem</span>
+    <span class="issue" id="issue">a survival audit of listed coins</span>
+  </header>
 
-<div class="lede">
-  <div>
-    <p class="big mono" id="headline">—</p>
-    <p class="big-label" id="headline-label">of listed coins lost more than half their value in twelve months</p>
+  <div class="lede">
+    <h1>
+      <span class="h1-figure" id="h1-figure">77%</span>
+      <span class="h1-rest">of the measurable coins lost more than half their value in a year. Count all 15,228 still listed, including the ones that cannot be measured, and it is four in ten.</span>
+    </h1>
+    <p class="dek">
+      Every published return figure is measured on the survivors. Coins that
+      stopped trading were delisted and left the dataset, so the market reads
+      better than it was. This page measures what is left, and shows how much of
+      it cannot be measured at all. The hero figure is the share of coins with a
+      twelve-month record that lost more than half; the four in ten is the same
+      loss counted against every listed coin. Neither flatters the other.
+    </p>
   </div>
-  <div class="lede-copy" id="lede-copy">
-    <p class="loading">Reading the ledger…</p>
-  </div>
+
+  <div class="figures" id="figures"></div>
+
+  <section>
+    <h2>The record thins out as you walk down the ranking, then fakes a recovery at the bottom</h2>
+    <p class="standfirst">
+      Each row is a slice of the market-cap ranking, and each track is every coin
+      in it, read left to right: rust for the ones that fell ninety percent or
+      more, olive for the ones that fell less, hatching for the ones with no
+      usable record at all. Coverage falls from 92% at the top to 6% around rank
+      14,800. Then the last row jumps back to 86%, and that is not a recovery.
+      Those coins were listed recently enough that their entire short life fits
+      inside the twelve-month window, so they cannot fail to have a record. Slice
+      by slice the line is noisy, which is why the trend matters more than any
+      single row. The median column covers only the coins in that slice that do
+      have history.
+    </p>
+
+    <div class="ladder-block">
+      <figure class="curve">
+        <svg id="curve-svg" viewBox="0 0 720 190" preserveAspectRatio="none"
+             role="img" aria-labelledby="curve-title">
+          <title id="curve-title">Share of each rank slice with a usable twelve-month record, falling from 92% at the top of the ranking to 6% near rank 14,800, then rising to 86% only because the newest listings are too young to lack a record.</title>
+        </svg>
+        <figcaption>
+          Each point is one slice of the ranking, and the line is the share of
+          that slice with a usable year of history. It falls from 92% to 6% as
+          the ranking descends. The dashed tail at the far right is the newest
+          listings, which are too young to lack a record, so it is drawn apart
+          rather than joined to the rest.
+        </figcaption>
+      </figure>
+
+      <div class="ledger-key">
+        <span><i class="swatch"></i> fell 90% or more</span>
+        <span><i class="swatch live"></i> has a year of history, fell less</span>
+        <span><i class="swatch none"></i> no usable record at all</span>
+        <span class="ledger-scale">each bar is the full slice, left to right</span>
+      </div>
+      <div class="ledger-grid" id="ladder"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Where the year actually landed</h2>
+    <p class="standfirst">
+      Twelve-month change for the <span id="n-known">coins</span> that have one.
+      The bar is every coin in proportion to its share; the list below repeats
+      the same data as counts, because a bar cannot show a cohort this thin.
+    </p>
+    <div class="buckets-bar" id="buckets-bar"></div>
+    <div class="buckets-list" id="buckets-list"></div>
+  </section>
+
+  <section>
+    <h2>What survived is concentrated in a handful of names</h2>
+    <p class="standfirst">
+      The top ten coins hold <strong id="top-share">88%</strong> of all listed
+      value. The remaining <span id="n-rest">coins</span> split what is left.
+    </p>
+    <div class="buckets-bar" id="conc-bar"></div>
+    <div class="buckets-list" id="conc-list"></div>
+  </section>
+
+  <section>
+    <h2>Pools on Solana that are still open, and still losing</h2>
+    <p class="standfirst" id="pools-standfirst">
+      Liquidity is not price. A pool can hold millions and still be dying, if
+      what people will pay for the token keeps falling. These are ranked by
+      evidence, and the ones with too little evidence are counted rather than
+      ranked.
+    </p>
+    <table class="pools">
+      <thead>
+        <tr>
+          <th>pool</th>
+          <th>status</th>
+          <th>price vs high</th>
+          <th>reserve</th>
+          <th>score</th>
+        </tr>
+      </thead>
+      <tbody id="pools-body"></tbody>
+    </table>
+    <p class="standfirst" id="pools-footnote" style="margin-top:1rem;font-size:0.87rem"></p>
+
+    <div class="census" id="pool-census"></div>
+  </section>
+
+  <section class="limits">
+    <h2>What this page cannot see</h2>
+    <ul id="limits-list"></ul>
+  </section>
+
+  <footer>
+    <span class="source-line">
+      Source: CoinGecko public API, <code>/coins/markets</code> and
+      <code>/coins/&#123;id&#125;/market_chart</code> for the twelve-month figures,
+      <code>/networks/solana/pools</code> and <code>/ohlcv</code> for the pools.
+      Compiled by <span id="build-stamp">this build</span> from
+      <span id="n-coins-foot">15,228</span> listed coins and
+      <span id="n-pools-foot">16</span> scored pools. All figures are as of the
+      compile time above; the free tier caps history at
+      <span id="cap-days">183</span> days.
+    </span>
+    <div class="provenance">
+      <span class="digest" id="digest">sha256</span>
+      <span class="note" id="digest-note">
+        SHA-256 over the payload this page renders, with the build time excluded
+        so a rebuild of identical data produces the same digest. It is not
+        anchored onchain yet, so it proves the page is reproducible, not that it
+        was published at a particular moment.
+      </span>
+    </div>
+  </footer>
+
 </div>
 
-<section>
-  <h2>Where the year went</h2>
-  <div class="bar-head">
-    <span>Change over twelve months</span>
-    <span></span>
-    <span class="num">Coins</span>
-    <span class="num">Share</span>
-  </div>
-  <div class="bars" id="bars"></div>
-  <p class="axis-note" id="bars-note"></p>
-</section>
-
-<section>
-  <h2>Survival by market-cap rank</h2>
-  <svg class="ladder" id="ladder" viewBox="0 0 800 300" preserveAspectRatio="xMidYMid meet"></svg>
-  <p class="axis-note">
-    The further down the list, the more of the cohort is gone. Rank is by market
-    cap today, so the bottom rows are where almost nothing survives.
-  </p>
-</section>
-
-<section>
-  <h2>The wounded — Solana pools, worst first</h2>
-  <table id="pools">
-    <thead>
-      <tr>
-        <th>Pool</th>
-        <th>Venue</th>
-        <th class="num">Liquidity</th>
-        <th class="num">Price vs high</th>
-        <th class="num">Days</th>
-        <th class="num">Score</th>
-      </tr>
-    </thead>
-    <tbody><tr><td colspan="6" class="loading">Observing…</td></tr></tbody>
-  </table>
-  <p class="axis-note" id="pools-note"></p>
-</section>
-
-<section>
-  <h2>What this cannot see</h2>
-  <p class="caveat" id="caveat">
-    Reading caveats…
-  </p>
-</section>
-
-<footer>
-  <span>Data by <a href="https://www.coingecko.com/en/api">CoinGecko API</a> · onchain by GeckoTerminal</span>
-  <div class="provenance">
-    <span class="mono" id="digest" title="full sha256 of web/data.json">—</span>
-    <span id="digest-note">sha256 over this payload, reproducible across rebuilds · not yet anchored onchain</span>
-  </div>
-</footer>
-
 <script>
-const fmt = (n) => n == null ? "—" : n.toLocaleString("en-US");
-const pct = (n, d = 1) => n == null ? "—" : (n * 100).toFixed(d) + "%";
+document.documentElement.classList.add("js");
+
+const $ = (id) => document.getElementById(id);
+const num = (n) => n == null ? "n/a" : Math.round(n).toLocaleString("en-US");
+const pct = (n, d = 1) => n == null ? "n/a" : (n * 100).toFixed(d) + "%";
+const signed = (n, d = 1) => {
+  if (n == null) return "n/a";
+  const sign = n > 0 ? "+" : n < 0 ? "\u2212" : "";
+  return sign + Math.abs(n).toFixed(d) + "%";
+};
 const usd = (n) => {
-  if (n == null) return "—";
+  if (n == null) return "n/a";
+  if (n >= 1e9) return "$" + (n / 1e9).toFixed(2) + "B";
   if (n >= 1e6) return "$" + (n / 1e6).toFixed(2) + "M";
-  if (n >= 1e3) return "$" + (n / 1e3).toFixed(1) + "k";
-  return "$" + n.toFixed(0);
+  if (n >= 1e3) return "$" + (n / 1e3).toFixed(1) + "K";
+  return "$" + Math.round(n);
 };
 
-async function load() {
+/* One ramp, deepest loss to best gain. The middle stays muted so the poles
+   carry the meaning; a rainbow here would make a 10% band look like a category. */
+const BUCKET_ORDER = [
+  "down_100", "down_99", "down_95", "down_90", "down_75",
+  "down_50", "down_25", "flat_25", "up_100", "up_100_plus"
+];
+const BUCKET_COLOR = {
+  down_100: "#571c0e",
+  down_99:  "#7d3520",
+  down_95:  "#9a4629",
+  down_90:  "#b05936",
+  down_75:  "#c47a4f",
+  down_50:  "#cda57f",
+  down_25:  "#c9b193",
+  flat_25:  "#b8ae94",
+  up_100:   "#8d9c86",
+  up_100_plus: "#4f6152"
+};
+
+async function main() {
   let data;
   try {
     const response = await fetch("data.json", { cache: "no-store" });
+    if (!response.ok) throw new Error("HTTP " + response.status);
     data = await response.json();
   } catch (error) {
-    document.getElementById("lede-copy").innerHTML =
-      '<p class="loading">No data.json yet. Run <code>python scripts/build_site.py</code> first.</p>';
+    document.querySelector(".sheet").insertAdjacentHTML("afterbegin",
+      '<div class="failure"><strong>The data file did not load</strong> (' +
+      error.message + '). Run <code>python scripts/build_site.py</code>, then ' +
+      'serve the <code>web/</code> directory over HTTP. Opening the file ' +
+      'directly will not work, because browsers block local fetches.</div>');
     return;
   }
 
-  const s = data.survival.summary;
+  const s = data.survival;
+  const summary = s.summary;
+  const stamp = data.built_at_iso ? new Date(data.built_at_iso) :
+                (data.built_at ? new Date(data.built_at * 1000) : null);
 
-  document.getElementById("dateline").textContent =
-    `Compiled ${new Date(data.built_at * 1000).toISOString().slice(0, 10)} · ` +
-    `${fmt(s.with_1y_data)} coins measured · ${fmt(data.pools.length)} pools observed`;
+  $("issue").textContent =
+    (stamp ? "compiled " + stamp.toLocaleDateString("en-GB",
+      { day: "numeric", month: "long", year: "numeric" }) + " \u00b7 " : "") +
+    num(summary.total_listed) + " coins listed \u00b7 " +
+    num(data.pools.length) + " Solana pools scored";
 
-  // Headline: the sentence a person repeats.
-  document.getElementById("headline").textContent = pct(s.lost_over_half.share_of_known, 0);
-  document.getElementById("headline-label").textContent =
-    `of the ${fmt(s.with_1y_data)} listed coins with a twelve-month record lost more than half their value.`;
+  /* The display figure is the page's argument, so it comes from the data
+     rather than the markup. The markup carries a hardcoded 77% so a reader
+     with JavaScript off still sees the finding instead of an empty box.
+     Rounded to a whole percent on purpose: 76.6% at one decimal invites the
+     reader to compare it against the 40.6% underneath, and the two numbers
+     answer different questions. Whole numbers keep them visibly different
+     claims instead of looking like arithmetic that does not add up. */
+  $("h1-figure").textContent = pct(summary.lost_over_half.share_of_known, 0);
 
-  document.getElementById("lede-copy").innerHTML = `
-    <p>The median listed coin is down <strong>${Math.abs(s.median_change_pct).toFixed(0)}%</strong>
-       over the year. Of the ${fmt(s.with_1y_data)} coins we can measure,
-       <strong>${fmt(s.lost_over_ninety.n)}</strong> lost ninety percent or more.
-       Only <strong>${fmt(s.doubled_or_more.n)}</strong> more than doubled.</p>
-    <p>This is not a market crash. It is the normal state of the market measured
-       without the coins that disappeared from the listing entirely — which makes
-       these numbers a ceiling on survival, not a floor.</p>
-    <p>Meanwhile the top ten names hold <strong>${pct(data.survival.concentration.top_share, 0)}</strong>
-       of all listed market value. The long tail is not a ladder. It is a graveyard
-       with good lighting.</p>
-  `;
+  /* ---- the four figures ----
+     The hero already carries the 77%, so repeating it here would make the
+     page's argument look like one of four interchangeable tiles. These are the
+     numbers the hero does not show. Colour is a rule, not decoration: rust
+     marks a loss figure, ink marks a scale figure, and the one below is the
+     scale figure that happens to be the worst news on the page. */
+  const figures = [
+    {
+      value: signed(summary.median_change_pct, 0),
+      caption: "median twelve-month change among the coins that have a year of history",
+      cls: "dead"
+    },
+    {
+      value: num(summary.unknown_1y),
+      caption: "listed coins with no usable twelve-month record at all",
+      cls: "dead"
+    },
+    {
+      value: pct(summary.coverage, 0),
+      caption: "share of the whole listing that can be traced back a year",
+      cls: ""
+    },
+    {
+      value: num(summary.lost_over_ninety.n),
+      caption: "coins that lost ninety percent or more",
+      cls: "dead"
+    }
+  ];
 
-  // Distribution bars
-  const bars = document.getElementById("bars");
-  const buckets = Object.entries(s.buckets);
-  const max = Math.max(...buckets.map(([, b]) => b.share_of_known), 0.0001);
-  bars.innerHTML = buckets.map(([key, b]) => {
-    const isLoss = key.startsWith("down");
-    // Linear scaling against the biggest bucket rendered a 0.2% cohort as a
-    // half-pixel sliver, so the chart said nothing about half its rows.
-    // Square-root scaling keeps rank order while keeping small cohorts visible.
-    const width = Math.max((Math.sqrt(b.share_of_known / max)) * 100, 1.5);
-    return `<div class="bar-row">
-      <span class="lbl">${b.label}</span>
-      <span class="bar-track"><span class="bar-fill ${isLoss ? "loss" : ""}"
-        style="width:${width}%; animation-delay:${Math.random() * 0.3}s"></span></span>
-      <span class="n mono">${fmt(b.n)}</span>
-      <span class="pct mono">${pct(b.share_of_known)}</span>
-    </div>`;
+  $("figures").innerHTML = figures.map((f) => `
+    <div class="figure">
+      <span class="caption">${f.caption}</span>
+      <span class="value ${f.cls}">${f.value}</span>
+    </div>`).join("");
+
+  /* ---- the coverage curve ----
+     One polyline over the ranked slices, drawn with a monotone-ish path built
+     from the same coverage numbers the table uses. The y scale runs 0-100% of
+     the slice rather than 0-92, because the point is how much of each slice is
+     missing, and a cropped axis would overstate the fall. */
+  const cov = s.ladder.map((row) => row.with_1y_data / row.n);
+  const W = 720, H = 190, PAD_L = 34, PAD_R = 6, PAD_T = 12, PAD_B = 22;
+  const plotW = W - PAD_L - PAD_R;
+  const plotH = H - PAD_T - PAD_B;
+  const xAt = (i) => PAD_L + (cov.length === 1 ? 0 : (i / (cov.length - 1)) * plotW);
+  const yAt = (v) => PAD_T + (1 - v) * plotH;
+
+  const points = cov.map((v, i) => [xAt(i), yAt(v)]);
+
+  /* The final slice is a different population from the 61 before it: those
+     coins were listed so recently that their whole life sits inside the
+     twelve-month window, so their coverage is high by construction. Plotting it
+     as the last point of the same line drew a near-vertical spike that read as
+     a market recovery. It is now a separate dashed segment, so the eye stops
+     where the measurable comparison stops. */
+  const solidPath = points.slice(0, -1)
+    .map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+  const tailPath = (() => {
+    const a = points[points.length - 2], b = points[points.length - 1];
+    if (!a || !b) return "";
+    return `M${a[0].toFixed(1)} ${a[1].toFixed(1)} L${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
+  })();
+  const linePath = points
+    .map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+  const areaPath = solidPath +
+    ` L${points[points.length - 2][0].toFixed(1)} ${(PAD_T + plotH).toFixed(1)}` +
+    ` L${xAt(0).toFixed(1)} ${(PAD_T + plotH).toFixed(1)} Z`;
+
+  const gridValues = [0, 0.25, 0.5, 0.75, 1];
+  const grid = gridValues.map((v) => {
+    const y = yAt(v).toFixed(1);
+    return `<line class="${v === 0 ? "baseline" : "grid-line"}" x1="${PAD_L}" y1="${y}" x2="${W - PAD_R}" y2="${y}"/>` +
+      (v === 1 || v === 0.5 || v === 0
+        ? `<text class="axis-label" x="${PAD_L - 7}" y="${(+y + 3.6).toFixed(1)}" text-anchor="end">${Math.round(v * 100)}%</text>`
+        : "");
   }).join("");
 
-  document.getElementById("bars-note").textContent =
-    `Shares are of the ${fmt(s.with_1y_data)} coins with a twelve-month figure, ` +
-    `not of all ${fmt(s.total_listed)} listed coins. ${fmt(s.unknown_1y)} had no usable record. ` +
-    "Bar lengths are square-rooted so the smallest cohorts stay visible; order is unchanged, length is not linear.";
+  const dots = (() => {
+    const peak = cov.indexOf(Math.min(...cov));
+    const p = points[peak];
+    /* The label used to read "at rank NaN" because the slice label is formatted
+       "rank 14,301-14,550" and splitting on "-" gave a first part that still
+       carried the "rank " prefix once the string had been reformatted. Parse the
+       digits out of the label instead of assuming a separator. */
+    const digits = String(s.ladder[peak].label).match(/[\d,]+/g) || [];
+    const rankAt = digits.length ? digits[digits.length - 1] : "";
+    const at = rankAt ? ` at rank ${rankAt}` : "";
+    return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.1" fill="var(--dead)"/>` +
+      `<text class="endnote" x="${(p[0] - 8).toFixed(1)}" y="${(p[1] + 16).toFixed(1)}" text-anchor="end">${Math.round(cov[peak] * 100)}%, its lowest${at}</text>`;
+  })();
 
-  drawLadder(data.survival.ladder.filter((r) => r.with_1y_data > 0));
+  $("curve-svg").innerHTML =
+    grid +
+    `<path class="area" d="${areaPath}"/>` +
+    `<path class="line" d="${solidPath}"/>` +
+    `<path class="line tail" d="${tailPath}"/>` +
+    dots +
+    `<text class="axis-label" x="${PAD_L}" y="${H - 5}">rank 1</text>` +
+    `<text class="axis-label end" x="${W - PAD_R}" y="${H - 5}">rank ${num(summary.total_listed)}</text>`;
 
-  // Pool ledger
-  const body = document.querySelector("#pools tbody");
-  if (!data.pools.length) {
-    body.innerHTML = '<tr><td colspan="6" class="loading">No pool with enough history to judge yet.</td></tr>';
-  } else {
-    body.innerHTML = data.pools.slice(0, 24).map((pool) => {
-      const dead = pool.status === "dead";
-      const wounded = pool.status === "wounded";
-      const drawdown = pool.price_drawdown;
-      return `<tr class="${dead ? "dead" : wounded ? "wounded" : ""}">
-        <td>${(pool.name || pool.address.slice(0, 8)).slice(0, 34)}</td>
-        <td class="venue">${pool.dex || "—"}</td>
-        <td class="num mono">${usd(pool.reserve_usd)}</td>
-        <td class="num mono">${drawdown == null ? "—" : (drawdown < 0.005 ? "0%" : "−" + pct(drawdown, 0))}</td>
-        <td class="num mono">${pool.candle_count == null ? "—" : pool.candle_count}</td>
-        <td class="num"><span class="score-wrap"><span class="score"><span style="width:${(pool.coffin_score * 100).toFixed(0)}%"></span></span><span class="score-n mono">${pool.coffin_score.toFixed(2)}</span></span></td>
+  /* ---- the ladder ----
+     One track per slice, three segments, all measured in coins rather than in
+     percentages of different denominators. The previous version plotted
+     "share with history" and "share down 90%" against separate scales, which
+     made the copy's claim (the record thins as you descend) contradicted by
+     its own chart at rank 551-800. Counts on a shared axis cannot lie that
+     way: every row is the same total width because every row is 250 coins. */
+  $("ladder").innerHTML = s.ladder.map((row, index) => {
+    const dead = Math.round(row.share_down_90 * row.with_1y_data);
+    const live = Math.max(0, row.with_1y_data - dead);
+    const none = Math.max(0, row.n - row.with_1y_data);
+    const label = row.label.replace("rank ", "").replace("-", "\u2013");
+    const delay = Math.min(index * 12, 460);
+    return `
+      <div class="cohort">
+        <span class="rank">${label}</span>
+        <span class="track-full"
+              title="${label}: ${num(dead)} down 90%+, ${num(live)} seen and less bad, ${num(none)} with no record">
+          <b class="seg-dead" style="--n:${dead};--delay:${delay}ms"></b>
+          <b class="seg-live" style="--n:${live};--delay:${delay}ms"></b>
+          <b class="seg-none" style="--n:${none};--delay:${delay}ms"></b>
+        </span>
+        <span class="median ${row.median_change_pct > 0 ? "up" : ""}">${signed(row.median_change_pct, 0)}</span>
+      </div>`;
+  }).join("");
+
+  /* ---- distribution ---- */
+  const buckets = summary.buckets;
+
+  $("buckets-bar").innerHTML = BUCKET_ORDER.map((key) => {
+    const b = buckets[key];
+    if (!b) return "";
+    return `<b style="flex-grow:${b.share_of_known};background:${BUCKET_COLOR[key]}"
+               title="${b.label}: ${num(b.n)} coins, ${pct(b.share_of_known)}"></b>`;
+  }).join("");
+
+  $("buckets-list").innerHTML = BUCKET_ORDER.map((key) => {
+    const b = buckets[key];
+    if (!b) return "";
+    return `
+      <div class="bucket">
+        <span class="label">${b.label}</span>
+        <span class="n">${num(b.n)} <small>${pct(b.share_of_known, 1)}</small></span>
+      </div>`;
+  }).join("");
+
+  $("n-known").textContent = num(summary.with_1y_data);
+
+  /* ---- concentration ---- */
+  const conc = s.concentration;
+  const top = conc.top.slice(0, 10);
+  const restShare = Math.max(0, 1 - top.reduce((sum, c) => sum + c.share, 0));
+  const restCount = conc.coins_with_cap - top.length;
+
+  $("top-share").textContent = pct(conc.top_share, 1);
+  $("n-rest").textContent = num(restCount);
+
+  $("conc-bar").innerHTML =
+    top.map((c, i) =>
+      `<b style="flex-grow:${c.share};background:rgba(20,18,13,${(0.82 - i * 0.062).toFixed(3)})"
+          title="${c.symbol.toUpperCase()}: ${pct(c.share, 2)} of listed value"></b>`
+    ).join("") +
+    `<b style="flex-grow:${restShare};background:#c9c2b0"
+        title="every other listed coin: ${pct(restShare, 1)}"></b>`;
+
+  $("conc-list").innerHTML =
+    top.map((c) =>
+      `<div class="bucket">
+        <span class="label">${c.symbol.toUpperCase()}</span>
+        <span class="n">${pct(c.share, 1)} <small>${usd(c.market_cap_usd)}</small></span>
+      </div>`
+    ).join("") +
+    `<div class="bucket">
+      <span class="label">the other ${num(restCount)} coins</span>
+      <span class="n">${pct(restShare, 1)}</span>
+    </div>`;
+
+  /* ---- pools ----
+     Three separate SOL/USDC pools rank here because each is a real, distinct
+     address on a different venue. Labelling them by pair alone made the table
+     look like duplicated rows, so the pair and the venue are both shown and
+     the address is kept underneath for anyone who wants to verify one. */
+  const pools = (data.pools || []).slice()
+    .sort((a, b) => b.coffin_score - a.coffin_score);
+
+  /* The census is printed as a full reconciliation now, because an earlier
+     version said "220 censused, 201 rejected, 16 shown" and left three pools
+     unaccounted for. Every pool is in exactly one of these buckets and the
+     numbers on the page are read from the payload rather than typed by hand,
+     so the page cannot drift out of agreement with the data. */
+  const census = data.pool_census || {};
+
+  $("pools-body").innerHTML = pools.map((p) => {
+    const drawdown = p.price_drawdown == null
+      ? "n/a"
+      : (p.price_drawdown < 0.005 ? "at high" : "\u2212" + (p.price_drawdown * 100).toFixed(0) + "%");
+    const note = (p.reasons && p.reasons[0]) || (p.caveats && p.caveats[0]) || "";
+    const traded = p.tx_h24 == null ? "" : num(p.tx_h24) + " swaps / 24h";
+    return `
+      <tr>
+        <td>
+          <span class="pool-name">${p.name}</span>
+          <span class="pool-meta">${p.dex} \u00b7 ${p.address.slice(0, 6)}\u2026${p.address.slice(-4)}${traded ? " \u00b7 " + traded : ""}</span>
+          ${note ? `<span class="pool-note">${note}</span>` : ""}
+        </td>
+        <td><span class="status ${p.status}">${p.status}</span></td>
+        <td class="dd">${drawdown}</td>
+        <td>${usd(p.reserve_usd)}</td>
+        <td>${p.coffin_score.toFixed(2)}</td>
       </tr>`;
-    }).join("");
+  }).join("");
+
+  if (!pools.length) {
+    $("pools-body").innerHTML =
+      '<tr><td colspan="5">No pool has enough history to judge yet.</td></tr>';
   }
 
-  document.getElementById("pools-note").textContent =
-    `${data.pools.length} pools had enough candle history to judge; ` +
-    `${fmt(data.pools_unproven)} were seen but rejected for lack of evidence. ` +
-    "A score is a rank of suspicion, not a verdict.";
+  $("pools-standfirst").textContent =
+    "Liquidity is not price. A pool can hold millions and still be dying, if what " +
+    "people will pay for the token keeps falling. These are ranked by the strength " +
+    "of the evidence, and most of the census fails that test rather than passing " +
+    "it, which is the finding: " + num(census.censused) + " pools were censused; " +
+    num(census.no_reserve_data) + " had no reserve reading at all and so could not " +
+    "be scored; " + num(census.unproven) + " were thrown out as unproven; " +
+    num(census.below_floor) + " scored so low that the only lit component was the " +
+    "absolute-liquidity term, which measures smallness rather than die-off. The " +
+    num(census.shown) + " below are what cleared every filter.";
 
-  document.getElementById("caveat").innerHTML = `
-    <strong>Survivors only.</strong> This audits the coins CoinGecko still lists
-    today and cannot see the ones delisted entirely, so every figure on this page
-    understates the loss. Pool ages are inferred from the oldest candle available,
-    not from a creation date — GeckoTerminal reports a migration timestamp for a
-    large share of Solana pools, and the API refuses candle history past roughly
-    ${data.history_cap_days} days.
-  `;
+  $("pools-footnote").textContent =
+    "The crawler has " + data.observation_hours.toFixed(1) + " hours of uptime, " +
+    "so the liquidity-drain component reads zero everywhere and this ranking " +
+    "leans on price drawdown across " + data.history_cap_days + " days of daily " +
+    "candles. A drain score needs days of snapshots before it means anything, " +
+    "and there are not enough yet.";
 
-  document.getElementById("digest").textContent =
-    "sha256 " + data.digest.slice(0, 16) + "…";
+  /* Every pool in exactly one bucket, summing to the census. The floor row is
+     not a rounding sink: those are pools whose score came entirely from the
+     liquidity-size term, which says "small", not "dying". */
+  const censusRows = [
+    ["ranked below", census.shown, ""],
+    ["scored under the " + census.floor.toFixed(2) + " floor", census.below_floor,
+     "only the liquidity-size term was lit, so the score measures smallness"],
+    ["rejected as unproven", census.unproven, "not enough observation to judge"],
+    ["no reserve reading at all", census.no_reserve_data,
+     (census.no_reserve_names || []).join(", ") || "manifest pools"],
+    ["total censused", census.censused, ""]
+  ];
+
+  $("pool-census").innerHTML =
+    `<h3>How the census accounts for itself</h3>` +
+    censusRows.map(([label, n, note], i) => {
+      const fit = i === censusRows.length - 1;
+      return `<div class="census-row${fit ? " fit" : ""}">
+        <span class="what">${label}${note ? ` <em>&#8212; ${note}</em>` : ""}</span>
+        <span class="n">${num(n)}</span>
+      </div>`;
+    }).join("");
+
+  /* ---- limits ---- */
+  const limits = [
+    [
+      "Delisted coins are invisible.",
+      "A coin that stopped trading is removed from the listing, so it cannot appear in any count here. Every figure on this page is therefore a ceiling. The real losses are larger, because the worst outcomes left the dataset entirely."
+    ],
+    [
+      "Twelve months is the exchange's history, not the coin's life.",
+      "The free tier caps OHLCV history at roughly " + data.history_cap_days +
+      " days, so a coin older than that is measured over a window the API chose, not over the time it has existed."
+    ],
+    [
+      "Pool age is a lower bound.",
+      "GeckoTerminal reports a migration timestamp for a large share of Solana pools rather than a creation date, so age is taken from the oldest available candle."
+    ],
+    [
+      "The score ranks suspicion. It does not predict death.",
+      (data.capabilities.note || "") +
+      " It orders pools by how much evidence of failure they carry, and says nothing about what happens next."
+    ],
+    [
+      "Two of the four components are not running yet, and that is visible in the data.",
+      "The crawler has only " + data.observation_hours.toFixed(1) + " hours of " +
+      "history, so the drain, drain-velocity and trading-silence terms are zero " +
+      "for every pool, and what is left is price drawdown plus the absolute " +
+      "liquidity term. That is why " + num(census.below_floor) + " pools score in " +
+      "a narrow band: the only thing separating them is how little liquidity they " +
+      "hold. The page shows the ranking anyway, because a weak ranking labelled " +
+      "honestly is worth more than no ranking, but no reader should treat these " +
+      "scores as a complete picture of pool health."
+    ]
+  ];
+
+  $("limits-list").innerHTML = limits.map(([lead, body]) =>
+    `<li><strong>${lead}</strong> ${body}</li>`).join("");
+
+  /* ---- provenance ---- */
+  $("digest").textContent = "sha256 " + data.digest;
+  $("n-coins-foot").textContent = num(summary.total_listed);
+  $("n-pools-foot").textContent = num(pools.length);
+  $("cap-days").textContent = data.history_cap_days;
+  $("build-stamp").textContent = stamp
+    ? stamp.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC"
+    : "this build";
 }
 
-function drawLadder(rows) {
-  const svg = document.getElementById("ladder");
-  // Grow the canvas with the number of cohorts. A fixed 300px viewBox for 60
-  // rows put every label on top of the next one, which the first rendering
-  // showed plainly. Height is now derived from row count.
-  const rowH = 13;
-  const padL = 132, padR = 46, padT = 26, padB = 30;
-  const W = 800;
-  const plotH = rows.length * rowH;
-  const H = padT + plotH + padB;
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  svg.style.height = `${H}px`;
-
-  const plotW = W - padL - padR;
-  const values = rows.map((r) => r.share_down_90);
-  const maxV = Math.max(...values, 0.01);
-  const scale = maxV * 1.05;
-
-  let out = "";
-  // Percentage ticks used to be drawn at the same x as the rank labels, so the
-  // two sets of text collided — "50%" landed between two rank ranges and read as
-  // a third range. Ticks now sit along the top edge, above the plot.
-  [0, 0.25, 0.5].forEach((tick) => {
-    if (tick > scale) return;
-    const x = padL + (tick / scale) * plotW;
-    out += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${padT + plotH}"
-      stroke="#2c2927" stroke-width="1"/>`;
-    out += `<text x="${x}" y="${padT - 7}" fill="#8a8279" font-size="11"
-      text-anchor="middle" font-family="ui-monospace, monospace">${(tick * 100).toFixed(0)}%</text>`;
-  });
-
-  // State the encoding. An unlabelled horizontal axis is not interpretable, and
-  // this chart's bars are a share, not a count.
-  out += `<text x="${padL}" y="${H - 6}" fill="#6f6a62" font-size="10"
-    text-anchor="start" font-family="ui-monospace, monospace">share of each cohort down 90% or more</text>`;
-  out += `<text x="${W - padR}" y="${H - 6}" fill="#6f6a62" font-size="10"
-    text-anchor="end" font-family="ui-monospace, monospace">${rows.length} cohorts</text>`;
-
-  const barH = Math.max(3, rowH - 4);
-  rows.forEach((row, index) => {
-    const y = padT + index * rowH;
-    const w = (row.share_down_90 / scale) * plotW;
-    out += `<rect x="${padL}" y="${y}" width="${Math.max(w, 0.8)}" height="${barH}"
-      fill="#a8352a" opacity="${0.3 + 0.6 * (row.share_down_90 / maxV)}"/>`;
-    // Label every fourth cohort; with rowH at 11px, labelling each row would
-    // reintroduce the collision this rewrite exists to fix.
-    if (index % 4 === 0) {
-      const label = row.label.replace("rank ", "").replace("-", "–");
-      out += `<text x="${padL - 12}" y="${y + barH - 1}" fill="#8a8279" font-size="10.5"
-        text-anchor="end" font-family="ui-monospace, monospace">${label}</text>`;
-    }
-  });
-
-  svg.innerHTML = out;
-}
-
-load();
+main();
 </script>
 </body>
 </html>

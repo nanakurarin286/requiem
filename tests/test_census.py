@@ -1,0 +1,136 @@
+"""Tests for the pool census on the site.
+
+These exist because the published page said "220 pools censused, 201 rejected,
+16 ranked" and a reader who did the subtraction got 19. The gap was three pools
+that had no reserve reading at all and were dropped by a WHERE clause without
+being counted anywhere. A number on a page that does not reconcile is worse than
+no number, because it looks checkable and is not.
+
+The second bug these lock down is subtler: the ranking was capped at 60 rows
+without recording that it had been cut, so 163 eligible pools were reported as
+16. Every pool now lands in exactly one bucket and the buckets sum to the census.
+"""
+
+from __future__ import annotations
+
+import importlib
+import sys
+from pathlib import Path
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "scripts"))
+
+from requiem import store  # noqa: E402
+
+
+def insert_pool(connection, address, name, reserve, peak=None,
+                history_days=182.0, drawdown=0.0, candle_count=183,
+                tx_h24=500):
+    """Insert one pool row directly, bypassing the crawler's upsert helper."""
+    connection.execute(
+        """
+        INSERT INTO pools (
+            address, dex, name, first_seen, last_seen,
+            reserve_usd, reserve_corrupt, peak_reserve_usd,
+            tx_h24, history_days, price_drawdown, zero_volume_days, candle_count
+        ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
+        """,
+        (address, "orca", name, 0, 0,
+         reserve, 0, peak if peak is not None else reserve,
+         tx_h24, history_days, drawdown, 0, candle_count),
+    )
+    connection.commit()
+
+
+@pytest.fixture
+def build_site():
+    return importlib.import_module("build_site")
+
+
+@pytest.fixture
+def conn(tmp_path):
+    with store.session(tmp_path / "requiem.db") as connection:
+        yield connection
+
+
+def test_pool_with_no_reserve_is_counted_not_dropped(build_site, conn):
+    """A pool with no reserve reading must still be accounted for.
+
+    This is the exact case that left the page's arithmetic short by three:
+    `WHERE reserve_usd IS NOT NULL OR peak_reserve_usd IS NOT NULL` filtered
+    them out before anything could count them.
+    """
+    insert_pool(conn, "A", "LIQUID / SOL", 5_000_000.0)
+    insert_pool(conn, "B", "CASH / USDC", None, peak=None)
+
+    _, counts = build_site.pool_rows(conn)
+
+    assert counts["censused"] == 2
+    assert counts["no_reserve_data"] == 1
+    assert counts["no_reserve_names"] == ["CASH / USDC"]
+
+
+def test_buckets_are_exhaustive_and_sum_to_the_census(build_site, conn):
+    """Every pool lands in exactly one bucket, and the buckets sum."""
+    insert_pool(conn, "A", "LIQUID / SOL", 5_000_000.0, drawdown=0.75)
+    insert_pool(conn, "B", "MID / SOL", 30_000.0, drawdown=0.30)
+    insert_pool(conn, "C", "DUST / SOL", 40.0, peak=41.0)
+    insert_pool(conn, "D", "NODATA / USDC", None, peak=None)
+
+    _, counts = build_site.pool_rows(conn)
+
+    parts = (counts["shown"] + counts["truncated"] + counts["below_floor"]
+             + counts["unproven"] + counts["no_reserve_data"])
+    assert parts == counts["censused"] == 4
+
+
+def test_floor_sits_above_the_dust_only_band(build_site):
+    """0.076-0.084 is where the size term is the only lit component."""
+    assert 0.084 < build_site.POOL_SCORE_FLOOR <= 0.16
+
+
+def test_no_dust_only_pool_is_ever_ranked(build_site):
+    """A pool whose only lit component is `dust` must never be published.
+
+    There are two independent gates and this test exists because a first version
+    only checked the second. A pool under $500 peak is rejected as unproven ("never
+    held more than $500; nothing to drain") before the score is even consulted. A
+    pool that did hold real money but is now dust necessarily has a large drain
+    ratio, so `drain` lights up and it is no longer dust-only. Between them the two
+    gates mean no dust-only pool can reach the table, which is what the sweep below
+    asserts across the whole reserve range rather than at one hand-picked value.
+    """
+    sys.path.insert(0, str(ROOT / "src"))
+    from requiem import signals
+
+    published = []
+    for reserve in (1.0, 40.0, 177.0, 499.0, 500.0, 900.0, 1500.0, 2000.0):
+        verdict = signals.evaluate({
+            "address": "X", "name": "TINY / SOL", "reserve_usd": reserve,
+            "peak_reserve_usd": reserve, "reserve_corrupt": 0, "first_seen": 0,
+            "last_seen": 0, "tx_h24": 500, "last_trade_at": None,
+            "oldest_candle_at": None, "history_days": 182.0,
+            "price_drawdown": 0.0, "zero_volume_days": 0, "candle_count": 183,
+        })
+        lit = {k for k, v in verdict.components.items() if v > 0}
+        if lit == {"dust"}:
+            rankable = (verdict.status != "unproven"
+                        and verdict.coffin_score >= build_site.POOL_SCORE_FLOOR)
+            if rankable:
+                published.append((reserve, verdict.coffin_score))
+
+    assert not published, f"dust-only pools would be published: {published}"
+
+
+def test_large_pool_with_big_drawdown_outranks_dust(build_site, conn):
+    """Price collapse must beat smallness, or the ranking is upside down."""
+    insert_pool(conn, "A", "LIQUID / SOL", 5_000_000.0, drawdown=0.75)
+    insert_pool(conn, "B", "DUST / SOL", 40.0, peak=41.0)
+
+    ranked, counts = build_site.pool_rows(conn)
+
+    assert counts["shown"] >= 1
+    assert ranked[0]["name"] == "LIQUID / SOL"
