@@ -1182,10 +1182,11 @@ async function main() {
   $("pools-footnote").textContent =
     "The crawler samples every " + (data.observation_cadence_hours || 0).toFixed(1) +
     " hours on median, across " + (data.observation_samples || 0) + " snapshots in " +
-    data.observation_hours.toFixed(1) + " hours, so the liquidity-drain component " +
-    "reads zero everywhere and this ranking leans on price drawdown across " +
-    data.history_cap_days + " days of daily candles. A drain score needs a dense " +
-    "series before it means anything, and at this cadence there is not one yet.";
+    data.observation_hours.toFixed(1) + " hours. The drain term only fires where a " +
+    "pool's liquidity has moved inside that window, so it is evidence for the pools " +
+    "it fires on and silence for the rest. Trading-silence reads zero everywhere: " +
+    "the API reports 24-hour totals, so a pool that stopped trading an hour ago is " +
+    "indistinguishable from one trading right now.";
 
   /* Every pool in exactly one bucket, summing to the census. The floor row is
      not a rounding sink: those are pools whose score came entirely from the
@@ -1231,17 +1232,17 @@ async function main() {
       " It orders pools by how much evidence of failure they carry, and says nothing about what happens next."
     ],
     [
-      "Two of the four components are not running yet, and that is visible in the data.",
-      "The crawler has only " + data.observation_hours.toFixed(1) + " hours of " +
-      "observation, taken as " + (data.observation_samples || 0) + " snapshots at a " +
-      "median spacing of " + (data.observation_cadence_hours || 0).toFixed(1) +
-      " hours, so the drain, drain-velocity and trading-silence terms are zero " +
-      "for every pool, and what is left is price drawdown plus the absolute " +
-      "liquidity term. That is why " + num(census.below_floor) + " pools score in " +
-      "a narrow band: the only thing separating them is how little liquidity they " +
-      "hold. The page shows the ranking anyway, because a weak ranking labelled " +
-      "honestly is worth more than no ranking, but no reader should treat these " +
-      "scores as a complete picture of pool health."
+      "The liquidity drain is measured, but only over the window the crawler has.",
+      "The crawler samples every " + (data.observation_cadence_hours || 0).toFixed(1) +
+      " hours on median, " + (data.observation_samples || 0) + " snapshots across " +
+      data.observation_hours.toFixed(1) + " hours. A drain score is only as good as " +
+      "that series: where a pool's reserve moved inside the window the term fires " +
+      "and is real evidence, and where it did not the term is silent rather than " +
+      "exonerating. Trading silence is worse and is not evidence at all yet, because " +
+      "the API only reports 24-hour transaction totals, so a pool that went quiet an " +
+      "hour ago cannot be told from one trading right now. That is why " +
+      num(census.below_floor) + " pools sit in a narrow band: their score is carried " +
+      "by price drawdown and the liquidity-size term."
     ]
   ];
 

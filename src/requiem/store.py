@@ -208,6 +208,24 @@ def record_pool(connection: sqlite3.Connection, pool: dict, now: int | None = No
     sells_h24 = _pair_count(transactions, "h24", "sells")
     total_tx = (tx_h24 or 0) + (sells_h24 or 0) if (tx_h24 is not None or sells_h24 is not None) else None
 
+    # A pool cannot trade six figures of volume through four cents of liquidity.
+    # Upstream does serve this: ACR / SOL reported reserve_in_usd 0.0061 while
+    # carrying 86,806 swaps and 2,029 distinct buyers in 24 hours. Read literally
+    # that is a 100% drain and the score hands it 0.80, "dead" — the top of the
+    # ranking — so a broken feed field becomes the page's strongest claim. The
+    # combination is arithmetically impossible rather than merely surprising, and
+    # it is exactly the contradiction this page exists to notice, so the row is
+    # marked corrupt and routed to `unproven` instead of being published as a
+    # collapse.
+    if (
+        not corrupt
+        and reserve is not None
+        and total_tx is not None
+        and total_tx >= 1000
+        and reserve < total_tx * 0.01
+    ):
+        corrupt = True
+
     born_raw = attributes.get("pool_created_at")
     # A large share of Solana pools report 2026-05-01T00:00:00Z — a data
     # migration date, not a birthday. Treating it as age would make every old
