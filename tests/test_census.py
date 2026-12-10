@@ -134,3 +134,49 @@ def test_large_pool_with_big_drawdown_outranks_dust(build_site, conn):
 
     assert counts["shown"] >= 1
     assert ranked[0]["name"] == "LIQUID / SOL"
+
+
+def test_observation_span_ignores_the_gap_between_runs(build_site, conn):
+    """Elapsed wall-clock time must not be reported as observation time.
+
+    The crawler ran at 17:56, twice around 19:00, then not again until 00:34. The
+    page used to derive observation_hours from MAX(last_seen) - MIN(first_seen) and
+    announced six hours of observation from four snapshots with a five-hour hole in
+    the middle. That number is load-bearing: it is the reason the page tells readers
+    the drain component reads zero, so if it is wrong the caveat is wrong too.
+    """
+    instants = [0, 3360, 4320, 23880]  # 17:56, 18:52, 19:08, 00:34
+    insert_pool(conn, "A", "A / SOL", 1000.0, drawdown=0.5)
+    for instant in instants:
+        conn.execute(
+            "INSERT INTO snapshots (address, taken_at, reserve_usd, price_usd,"
+            " vol_h24, tx_h24, status) VALUES (?,?,?,?,?,?,?)",
+            ("A", instant, 1000.0, 1.0, 0.0, 5, "alive"),
+        )
+    conn.commit()
+
+    span, gap, samples = build_site.observation_window(conn)
+
+    assert samples == len(instants)
+    assert gap == pytest.approx(5.43, abs=0.01)   # 19560s between 19:08 and 00:34
+    assert span == pytest.approx(6.63, abs=0.01)  # 23880s from 17:56 to 00:34
+    # The hole must be reported separately, because a span with a hole in it is
+    # not a series and must never be described as one.
+    assert gap < span
+
+
+def test_single_snapshot_reports_no_span(build_site, conn):
+    """One snapshot is not one hour of observation, it is one sample."""
+    insert_pool(conn, "A", "A / SOL", 1000.0, drawdown=0.5)
+    conn.execute(
+        "INSERT INTO snapshots (address, taken_at, reserve_usd, price_usd,"
+        " vol_h24, tx_h24, status) VALUES (?,?,?,?,?,?,?)",
+        ("A", 1000, 1000.0, 1.0, 0.0, 5, "alive"),
+    )
+    conn.commit()
+
+    span, gap, samples = build_site.observation_window(conn)
+
+    assert samples == 1
+    assert span == 0.0
+    assert gap == 0.0

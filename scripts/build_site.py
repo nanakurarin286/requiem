@@ -105,6 +105,34 @@ def pool_rows(connection, limit: int = 60) -> tuple[list[dict], dict]:
     return [v.as_dict() for v in shown], counts
 
 
+def observation_window(connection) -> tuple[float, float, int]:
+    """Return (sampled span in hours, largest hole in hours, sample count).
+
+    Elapsed time is not observation time. A crawler that ran at 17:56 and again at
+    00:34 has been running six hours and observed nothing for five of them, and the
+    drain component cannot tell the difference because both snapshots look adjacent.
+    Publication therefore measures the *sampled* span and the largest hole in it, so
+    a page that says "1.2 hours of observation" is describing snapshots that
+    actually exist rather than the clock.
+    """
+    instants = [
+        row["taken_at"]
+        for row in connection.execute(
+            "SELECT DISTINCT taken_at FROM snapshots ORDER BY taken_at"
+        )
+    ]
+    if len(instants) >= 2:
+        span = round((instants[-1] - instants[0]) / 3600.0, 2)
+        gaps = [
+            (instants[i + 1] - instants[i]) / 3600.0
+            for i in range(len(instants) - 1)
+        ]
+        return span, round(max(gaps), 2), len(instants)
+    if instants:
+        return 0.0, 0.0, 1
+    return 0.0, 0.0, 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--anchor", action="store_true", help="also write the digest onchain")
@@ -127,6 +155,8 @@ def main() -> int:
     unproven = 0
     pool_census: dict = {}
     observation_hours = 0
+    observation_gap_hours = 0.0
+    observation_samples = 0
     today_counts = {}
 
     if DB.exists():
@@ -134,11 +164,11 @@ def main() -> int:
             connection_counts = store.counts(connection)
             pools, pool_census = pool_rows(connection)
             if pools:
-                oldest = connection.execute(
-                    "SELECT MIN(first_seen) AS first, MAX(last_seen) AS last FROM pools"
-                ).fetchone()
-                if oldest and oldest["first"] and oldest["last"]:
-                    observation_hours = round((oldest["last"] - oldest["first"]) / 3600.0, 2)
+                (
+                    observation_hours,
+                    observation_gap_hours,
+                    observation_samples,
+                ) = observation_window(connection)
 
     now = int(time.time())
     payload = {
@@ -148,6 +178,8 @@ def main() -> int:
         "pools": pools,
         "pool_census": pool_census,
         "observation_hours": observation_hours,
+        "observation_gap_hours": observation_gap_hours,
+        "observation_samples": observation_samples,
         "history_cap_days": HISTORY_CAP_DAYS,
         "censused": connection_counts,
         "capabilities": {
