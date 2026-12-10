@@ -155,7 +155,7 @@ def test_observation_span_ignores_the_gap_between_runs(build_site, conn):
         )
     conn.commit()
 
-    span, gap, samples = build_site.observation_window(conn)
+    span, gap, samples, cadence = build_site.observation_window(conn)
 
     assert samples == len(instants)
     assert gap == pytest.approx(5.43, abs=0.01)   # 19560s between 19:08 and 00:34
@@ -163,6 +163,35 @@ def test_observation_span_ignores_the_gap_between_runs(build_site, conn):
     # The hole must be reported separately, because a span with a hole in it is
     # not a series and must never be described as one.
     assert gap < span
+    # Median cadence is smaller than the worst hole, which is the whole point:
+    # one outage must not be allowed to describe the whole series.
+    assert cadence < gap
+
+
+def test_a_repaired_outage_stops_being_advertised(build_site, conn):
+    """An old gap must not haunt the page after a dense crawl fixes it.
+
+    The first version of this function reported the largest gap *ever*, so one
+    outage in the first hours was frozen into the page permanently: a cron running
+    perfectly for a week would still tell readers the series had five-hour holes.
+    Recency is the honest measure, so only the most recent gaps are considered.
+    """
+    insert_pool(conn, "A", "A / SOL", 1000.0, drawdown=0.5)
+    # One bad outage, then a dense tail of 40 samples 15 minutes apart.
+    instants = [0, 19560] + list(range(19600, 19600 + 40 * 900, 900))
+    for instant in instants:
+        conn.execute(
+            "INSERT INTO snapshots (address, taken_at, reserve_usd, price_usd,"
+            " vol_h24, tx_h24, status) VALUES (?,?,?,?,?,?,?)",
+            ("A", instant, 1000.0, 1.0, 0.0, 5, "alive"),
+        )
+    conn.commit()
+
+    _, gap, _, cadence = build_site.observation_window(conn)
+
+    # The old outage was ~5.4 hours; the recent tail is 0.25 hours apart.
+    assert gap == pytest.approx(0.25, abs=0.01), "stale outage still reported"
+    assert cadence == pytest.approx(0.25, abs=0.01)
 
 
 def test_single_snapshot_reports_no_span(build_site, conn):
@@ -175,8 +204,9 @@ def test_single_snapshot_reports_no_span(build_site, conn):
     )
     conn.commit()
 
-    span, gap, samples = build_site.observation_window(conn)
+    span, gap, samples, cadence = build_site.observation_window(conn)
 
     assert samples == 1
     assert span == 0.0
     assert gap == 0.0
+    assert cadence == 0.0

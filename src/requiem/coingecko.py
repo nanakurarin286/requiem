@@ -160,16 +160,32 @@ class Client:
 
     # -- public ------------------------------------------------------------
 
-    def get(self, url: str, *, cache: bool = False) -> Any:
+    def get(self, url: str, *, cache: bool = False, ttl: float | None = None) -> Any:
+        """Fetch JSON, optionally through the on-disk cache.
+
+        `ttl` is the age in seconds past which a cached body is refetched. It is
+        None by default, which means "cache forever", and that default is right for
+        the universe pull: a nine-minute pass over 83 pages should be reusable
+        without re-hitting a host that punishes bursts.
+
+        It is wrong for anything that samples a *live* quantity. Without a TTL a
+        census run 15 minutes later replays the previous run's body and records it
+        as a new observation, so the snapshot table fills with duplicates of one
+        moment and the drain component never lights up. Worse, the page publishes
+        the gap between snapshots, so fake density turns an honest caveat into a
+        false claim. Callers that mean "observe now" must pass a TTL.
+        """
         if not (cache and self.cache_dir):
             return self._request(url)
 
         path = self._cache_path(self.cache_dir, url)
         if path.exists():
-            try:
-                return json.loads(path.read_text())
-            except Exception:
-                path.unlink(missing_ok=True)
+            fresh = ttl is None or (time.time() - path.stat().st_mtime) <= ttl
+            if fresh:
+                try:
+                    return json.loads(path.read_text())
+                except Exception:
+                    path.unlink(missing_ok=True)
 
         payload = self._request(url)
         try:
@@ -190,10 +206,15 @@ GT = "https://api.geckoterminal.com/api/v2"
 CG = "https://api.coingecko.com/api/v3"
 SOLANA = "solana"
 
+# A pool census samples live quantities, so its cache must expire. Ten minutes is
+# short enough that a 15-minute crawl cycle always sees fresh data, and long enough
+# that a manual re-run inside the same window does not double-hit the public host.
+LIVE_TTL = 600.0
+
 
 def new_pools(client: Client, network: str = SOLANA) -> list[dict]:
     """Latest 20 pools on a network. The census's front door."""
-    payload = client.get(f"{GT}/networks/{network}/new_pools", cache=True)
+    payload = client.get(f"{GT}/networks/{network}/new_pools", cache=True, ttl=LIVE_TTL)
     return payload.get("data", [])
 
 
@@ -202,7 +223,9 @@ def top_pools(client: Client, network: str = SOLANA, max_pages: int = 10) -> lis
     out: list[dict] = []
     for page in range(1, max_pages + 1):
         try:
-            payload = client.get(f"{GT}/networks/{network}/pools?page={page}", cache=True)
+            payload = client.get(
+                f"{GT}/networks/{network}/pools?page={page}", cache=True, ttl=LIVE_TTL
+            )
         except ApiError as exc:
             if exc.status == 401:  # past the free page cap
                 break

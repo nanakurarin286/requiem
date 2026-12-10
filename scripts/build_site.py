@@ -19,6 +19,7 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+from statistics import median
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -31,6 +32,11 @@ WEB = ROOT / "web"
 
 # Measured, not assumed: candles stop at ~183 days on the free tier.
 HISTORY_CAP_DAYS = 183
+
+# How many recent gaps define "is the series dense now". A page that reported the
+# worst gap ever measured would keep advertising an outage it already fixed, so the
+# window is short on purpose: current cadence, not historical sin.
+RECENT_HOLES = 24
 
 # The score separates cleanly above 0.15 (top of the ranking) and then goes flat:
 # 53 pools sit inside a 0.076-0.084 band where the only lit component is `dust`,
@@ -105,15 +111,20 @@ def pool_rows(connection, limit: int = 60) -> tuple[list[dict], dict]:
     return [v.as_dict() for v in shown], counts
 
 
-def observation_window(connection) -> tuple[float, float, int]:
-    """Return (sampled span in hours, largest hole in hours, sample count).
+def observation_window(connection) -> tuple[float, float, int, float]:
+    """Return (sampled span h, largest recent hole h, sample count, median cadence h).
 
     Elapsed time is not observation time. A crawler that ran at 17:56 and again at
     00:34 has been running six hours and observed nothing for five of them, and the
     drain component cannot tell the difference because both snapshots look adjacent.
-    Publication therefore measures the *sampled* span and the largest hole in it, so
-    a page that says "1.2 hours of observation" is describing snapshots that
-    actually exist rather than the clock.
+    Publication therefore measures the *sampled* span and the holes in it, so a page
+    that says "1.2 hours of observation" is describing snapshots that actually exist
+    rather than the clock.
+
+    The hole reported is the worst *recent* one, not the worst ever. A single outage
+    in the first hours would otherwise be frozen into the page forever, and a cron
+    that has been running perfectly for a week would still be advertising a gap it
+    already fixed. Recency is what a reader wants to know: is the series dense now.
     """
     instants = [
         row["taken_at"]
@@ -121,16 +132,16 @@ def observation_window(connection) -> tuple[float, float, int]:
             "SELECT DISTINCT taken_at FROM snapshots ORDER BY taken_at"
         )
     ]
-    if len(instants) >= 2:
-        span = round((instants[-1] - instants[0]) / 3600.0, 2)
-        gaps = [
-            (instants[i + 1] - instants[i]) / 3600.0
-            for i in range(len(instants) - 1)
-        ]
-        return span, round(max(gaps), 2), len(instants)
-    if instants:
-        return 0.0, 0.0, 1
-    return 0.0, 0.0, 0
+    if len(instants) < 2:
+        return 0.0, 0.0, len(instants), 0.0
+
+    gaps = [
+        (instants[i + 1] - instants[i]) / 3600.0
+        for i in range(len(instants) - 1)
+    ]
+    span = round((instants[-1] - instants[0]) / 3600.0, 2)
+    recent = gaps[-RECENT_HOLES:]
+    return span, round(max(recent), 2), len(instants), round(median(gaps), 2)
 
 
 def main() -> int:
@@ -157,6 +168,7 @@ def main() -> int:
     observation_hours = 0
     observation_gap_hours = 0.0
     observation_samples = 0
+    observation_cadence_hours = 0.0
     today_counts = {}
 
     if DB.exists():
@@ -168,6 +180,7 @@ def main() -> int:
                     observation_hours,
                     observation_gap_hours,
                     observation_samples,
+                    observation_cadence_hours,
                 ) = observation_window(connection)
 
     now = int(time.time())
@@ -180,6 +193,7 @@ def main() -> int:
         "observation_hours": observation_hours,
         "observation_gap_hours": observation_gap_hours,
         "observation_samples": observation_samples,
+        "observation_cadence_hours": observation_cadence_hours,
         "history_cap_days": HISTORY_CAP_DAYS,
         "censused": connection_counts,
         "capabilities": {

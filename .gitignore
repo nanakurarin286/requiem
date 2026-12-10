@@ -23,3 +23,6 @@ node_modules/
 p1.png
 p2.png
 preview.png
+
+# Run logs from scripts/census_cycle.sh
+logs/

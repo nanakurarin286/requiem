@@ -1180,13 +1180,12 @@ async function main() {
     num(census.shown) + " below are what cleared every filter.";
 
   $("pools-footnote").textContent =
-    "The crawler has " + data.observation_hours.toFixed(1) + " hours of " +
-    "observation across only " + (data.observation_samples || 0) + " snapshots, " +
-    "and the largest hole between them is " + (data.observation_gap_hours || 0).toFixed(1) +
-    " hours, so the liquidity-drain component reads zero everywhere and this " +
-    "ranking leans on price drawdown across " + data.history_cap_days + " days of " +
-    "daily candles. A drain score needs a dense series before it means anything, " +
-    "and there is not one yet.";
+    "The crawler samples every " + (data.observation_cadence_hours || 0).toFixed(1) +
+    " hours on median, across " + (data.observation_samples || 0) + " snapshots in " +
+    data.observation_hours.toFixed(1) + " hours, so the liquidity-drain component " +
+    "reads zero everywhere and this ranking leans on price drawdown across " +
+    data.history_cap_days + " days of daily candles. A drain score needs a dense " +
+    "series before it means anything, and at this cadence there is not one yet.";
 
   /* Every pool in exactly one bucket, summing to the census. The floor row is
      not a rounding sink: those are pools whose score came entirely from the
@@ -1234,9 +1233,9 @@ async function main() {
     [
       "Two of the four components are not running yet, and that is visible in the data.",
       "The crawler has only " + data.observation_hours.toFixed(1) + " hours of " +
-      "observation, taken as " + (data.observation_samples || 0) + " snapshots with " +
-      "holes of up to " + (data.observation_gap_hours || 0).toFixed(1) + " hours between " +
-      "them, so the drain, drain-velocity and trading-silence terms are zero " +
+      "observation, taken as " + (data.observation_samples || 0) + " snapshots at a " +
+      "median spacing of " + (data.observation_cadence_hours || 0).toFixed(1) +
+      " hours, so the drain, drain-velocity and trading-silence terms are zero " +
       "for every pool, and what is left is price drawdown plus the absolute " +
       "liquidity term. That is why " + num(census.below_floor) + " pools score in " +
       "a narrow band: the only thing separating them is how little liquidity they " +
