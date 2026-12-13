@@ -20,12 +20,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from requiem.coingecko import ApiError, Client  # noqa: E402
+from requiem.coingecko import CG, ApiError, Client  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "universe.json"
 CACHE = ROOT / "data" / "cache"
-CG = "https://api.coingecko.com/api/v3"
 
 
 def page_url(page: int) -> str:

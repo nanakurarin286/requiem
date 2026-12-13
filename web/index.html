@@ -106,6 +106,260 @@ body::before {
   font-style: italic;
 }
 
+/* --------------------------------------------------------------- pencarian */
+
+.search {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-left: auto;
+}
+
+.search label {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+#search {
+  font: inherit;
+  font-size: 0.86rem;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ink-faint);
+  padding: 0.15rem 0.1rem;
+  width: 13rem;
+  outline: none;
+}
+
+#search:focus { border-bottom-color: var(--ink); }
+
+#search-count {
+  font-size: 0.76rem;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+  min-width: 6.4rem;
+  text-align: right;
+}
+
+tr.search-hidden { display: none; }
+
+mark.hit { background: #e8c14c; color: inherit; padding: 0 0.05em; }
+
+/* tooltip kurva */
+.curve-tip {
+  position: fixed;
+  z-index: 60;
+  pointer-events: none;
+  background: var(--ink);
+  color: var(--paper-raised);
+  padding: 0.42rem 0.55rem;
+  font-size: 0.76rem;
+  line-height: 1.38;
+  max-width: 16rem;
+  opacity: 0;
+  transition: opacity 0.08s linear;
+}
+.curve-tip b { font-weight: 600; }
+.curve-tip .dim { opacity: 0.72; }
+
+.cohort.flash .track-full {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* kontrol tabel pool */
+.pool-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.55rem;
+  margin: 0.9rem 0 0.2rem;
+}
+
+.pool-controls .ctl-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-right: 0.15rem;
+}
+.pool-controls .ctl-label + .chip { margin-left: -0.25rem; }
+.pool-controls .ctl-label:not(:first-child) { margin-left: 0.8rem; }
+
+.chip {
+  font: inherit;
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 1px solid rgba(20, 18, 13, 0.28);
+  border-radius: 999px;
+  padding: 0.12rem 0.55rem;
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--ink); }
+.chip.on { background: var(--ink); color: var(--paper-raised); border-color: var(--ink); }
+
+/* verifier anchor */
+.verify {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 0.65rem;
+  margin-top: 0.9rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed rgba(20, 18, 13, 0.25);
+  width: 100%;
+}
+.verify label {
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+#anchor-sig {
+  font: inherit;
+  font-size: 0.78rem;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ink-faint);
+  padding: 0.15rem 0.1rem;
+  min-width: 24rem;
+  max-width: 100%;
+  outline: none;
+}
+#anchor-sig:focus { border-bottom-color: var(--ink); }
+#verify-btn {
+  font: inherit;
+  font-size: 0.78rem;
+  color: var(--paper-raised);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 0.18rem 0.65rem;
+  cursor: pointer;
+}
+#verify-result { font-size: 0.78rem; color: var(--ink-soft); }
+#verify-result.ok { color: #2e5c2f; }
+#verify-result.bad { color: #8a2f24; }
+
+/* seksi interaktif baru: explorer, sertifikat, verifikasi */
+section.explorer, section.certificate, section.verify-panel {
+  padding-top: 2.6rem;
+  margin-top: 1rem;
+  border-top: 1px solid rgba(20, 18, 13, 0.18);
+}
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+  margin: 0.6rem 0 1.1rem;
+}
+.filter-row select {
+  font: inherit;
+  font-size: 0.82rem;
+  color: var(--ink);
+  background: var(--paper-raised);
+  border: 1px solid rgba(20, 18, 13, 0.28);
+  border-radius: 999px;
+  padding: 0.14rem 0.6rem;
+}
+.chips { display: inline-flex; gap: 0.35rem; flex-wrap: wrap; }
+.explorer-headline {
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.011em;
+  margin: 0.4rem 0 0.2rem;
+  text-wrap: balance;
+}
+.explorer-headline b { font-weight: 600; }
+.explorer-denom { font-size: 0.9rem; color: var(--ink-soft); margin: 0; }
+.explorer-denom b { font-weight: 600; color: var(--ink); }
+
+.cert-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem;
+}
+#cert-input {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--ink-faint);
+  padding: 0.2rem 0.1rem;
+  min-width: 17rem;
+  outline: none;
+}
+#cert-input:focus { border-bottom-color: var(--ink); }
+.cert-search button, .verify-row button {
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--paper-raised);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 0.22rem 0.7rem;
+  cursor: pointer;
+}
+.cert-search button:disabled, .verify-row button:disabled { opacity: 0.4; cursor: default; }
+.cert-stage { background: var(--paper-raised); border: 1px solid rgba(20,18,13,0.22); padding: 0.5rem; margin-bottom: 0.5rem; }
+#cert-canvas { width: 100%; height: auto; display: block; }
+.cert-note { font-size: 0.82rem; color: var(--ink-faint); min-height: 1.2em; margin: 0; }
+
+.verify-row { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.8rem; }
+.verify-result { font-size: 0.9rem; color: var(--ink-soft); }
+.verify-result.ok { color: #2e5c2f; }
+.verify-result.bad { color: #8a2f24; }
+.verify-steps { margin: 0; padding-left: 1.1rem; font-size: 0.85rem; color: var(--ink-soft); }
+.verify-steps li { margin: 0.28rem 0; }
+.verify-steps li b { color: var(--ink); font-weight: 600; }
+.verify-steps a { color: var(--ink); }
+
+/* ticker wire service */
+.ticker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.8rem;
+  padding: 0.42rem 0;
+  border-bottom: 1px solid rgba(20, 18, 13, 0.25);
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+}
+.ticker-live {
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--paper-raised);
+  background: var(--dead);
+  padding: 0.1rem 0.45rem;
+}
+.ticker-down .ticker-live { background: var(--ink-faint); }
+.ticker-items { flex: 1 1 auto; min-width: 0; }
+.ticker-items em { font-style: normal; color: var(--ink-faint); }
+.ticker-items b { font-weight: 600; color: var(--dead); }
+.ticker-stamp { font-size: 0.72rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+
+/* mode ladder */
+.ladder-modes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.45rem;
+  margin: 0.6rem 0 0.4rem;
+}
+.seg-band {
+  background-image: repeating-linear-gradient(45deg, rgba(138, 47, 36, 0.55) 0 1px, transparent 1px 4px);
+  background-color: rgba(241, 238, 229, 0.6);
+}
+
 /* -------------------------------------------------------------------- lede */
 
 .lede {
@@ -744,12 +998,28 @@ footer a:hover { border-bottom-color: var(--ink-soft); }
   <header class="masthead">
     <span class="wordmark">Requiem</span>
     <span class="issue" id="issue">a survival audit of listed coins</span>
+    <span class="search">
+      <label for="search">search</label>
+      <input id="search" type="search" placeholder="coin or pool… (/)" autocomplete="off" spellcheck="false">
+      <span id="search-count"></span>
+    </span>
   </header>
+
+  <!-- lapisan live: wire service, bukan terminal trading -->
+  <div class="ticker" id="ticker-strip">
+    <span class="ticker-live">live wire</span>
+    <span class="ticker-items">connecting to CoinGecko…</span>
+    <span class="ticker-stamp"></span>
+  </div>
+
+  <div class="curve-tip" id="curve-tip">
+    <b></b><br><span class="dim"></span>
+  </div>
 
   <div class="lede">
     <h1>
-      <span class="h1-figure" id="h1-figure">77%</span>
-      <span class="h1-rest">of the measurable coins lost more than half their value in a year. Count all 15,228 still listed, including the ones that cannot be measured, and it is four in ten.</span>
+      <span class="h1-figure" id="h1-figure">95%</span>
+      <span class="h1-rest">of the coins around rank 14,800 have no year of history. At the top of the ranking only 8% are missing, so every chart of "the market" is drawn on the coins that happened to survive the record.</span>
     </h1>
     <p class="dek">
       Every published return figure is measured on the survivors. Coins that
@@ -762,6 +1032,76 @@ footer a:hover { border-bottom-color: var(--ink-soft); }
   </div>
 
   <div class="figures" id="figures"></div>
+
+  <!-- explorer interaktif -->
+  <section class="explorer" id="explorer">
+    <h2>Find your own conclusion</h2>
+    <p class="standfirst">
+      Every filter below is applied to the same measured record the rest of this
+      page is built from. The headline recomputes, and the denominator and the
+      coverage are always printed next to it, because a share without them is
+      just a mood.
+    </p>
+    <div class="filter-row" id="explorer-filters">
+      <span class="ctl-label">rank</span>
+      <select id="f-rank">
+        <option value="all">all ranks</option>
+        <option value="100">top 100</option>
+        <option value="1000">top 1,000</option>
+        <option value="5000">top 5,000</option>
+        <option value="tail">rank 5,001 and down</option>
+      </select>
+      <span class="ctl-label">in the record</span>
+      <select id="f-age">
+        <option value="all">any age</option>
+        <option value="1">&lt; 1 year</option>
+        <option value="3">1–3 years</option>
+        <option value="older">over 3 years</option>
+      </select>
+      <span class="ctl-label">loss over</span>
+      <span class="chips" id="f-loss">
+        <button type="button" class="chip on" data-th="50">50%</button>
+        <button type="button" class="chip" data-th="25">25%</button>
+        <button type="button" class="chip" data-th="75">75%</button>
+        <button type="button" class="chip" data-th="90">90%</button>
+      </span>
+    </div>
+    <p class="explorer-headline" id="explorer-headline"></p>
+    <p class="explorer-denom" id="explorer-denom"></p>
+  </section>
+
+  <!-- sertifikat -->
+  <section class="certificate" id="certificate">
+    <h2>The Requiem certificate</h2>
+    <p class="standfirst">
+      Type a coin. The ledger issues one certificate: survival if the year was
+      positive, decline if it was not. It is a picture of the record, not advice.
+    </p>
+    <div class="cert-search">
+      <input id="cert-input" list="cert-list" placeholder="coin name or symbol…" autocomplete="off" spellcheck="false">
+      <datalist id="cert-list"></datalist>
+      <button type="button" id="cert-draw">issue</button>
+      <button type="button" id="cert-png" disabled>download PNG</button>
+      <button type="button" id="cert-share" disabled>share</button>
+    </div>
+    <div class="cert-stage"><canvas id="cert-canvas" width="1200" height="800"></canvas></div>
+    <p class="cert-note" id="cert-note"></p>
+  </section>
+
+  <!-- verifikasi satu klik -->
+  <section class="verify-panel" id="verify-panel">
+    <h2>Check the record, not the page</h2>
+    <p class="standfirst">
+      One click recomputes the SHA-256 of the dataset in this browser, reads the
+      memo the cluster holds for the anchored transaction, and compares them.
+      This is proof the data did not change. It is not proof the data is right.
+    </p>
+    <div class="verify-row">
+      <button type="button" id="verify-run">verify now</button>
+      <span id="verify-result" class="verify-result"></span>
+    </div>
+    <ol class="verify-steps" id="verify-steps"></ol>
+  </section>
 
   <section>
     <h2>The record thins out as you walk down the ranking, then fakes a recovery at the bottom</h2>
@@ -844,6 +1184,7 @@ footer a:hover { border-bottom-color: var(--ink-soft); }
       </thead>
       <tbody id="pools-body"></tbody>
     </table>
+    <div class="pool-controls" id="pool-controls"></div>
     <p class="standfirst" id="pools-footnote" style="margin-top:1rem;font-size:0.87rem"></p>
 
     <div class="census" id="pool-census"></div>
@@ -869,10 +1210,14 @@ footer a:hover { border-bottom-color: var(--ink-soft); }
       <span class="digest" id="digest">sha256</span>
       <span class="note" id="digest-note">
         SHA-256 over the payload this page renders, with the build time excluded
-        so a rebuild of identical data produces the same digest. It is not
-        anchored onchain yet, so it proves the page is reproducible, not that it
-        was published at a particular moment.
+        so a rebuild of identical data produces the same digest.
       </span>
+      <div class="verify" id="verify">
+        <label for="anchor-sig">verify the anchor</label>
+        <input id="anchor-sig" placeholder="paste a devnet transaction signature" spellcheck="false" autocomplete="off">
+        <button id="verify-btn" type="button">check on devnet</button>
+        <span id="verify-result"></span>
+      </div>
     </div>
   </footer>
 
@@ -949,7 +1294,19 @@ async function main() {
      reader to compare it against the 40.6% underneath, and the two numbers
      answer different questions. Whole numbers keep them visibly different
      claims instead of looking like arithmetic that does not add up. */
-  $("h1-figure").textContent = pct(summary.lost_over_half.share_of_known, 0);
+  /* Minimum coverage across the ranked body (below rank 15,000, where the
+     listing is still a ranking rather than the unranked remainder). */
+  const bound = (label) => {
+    const m = label.match(/([\d,]+)\s*-\s*([\d,]+)/);
+    return m ? +m[2].replace(/,/g, "") : 0;
+  };
+  let trough = null;
+  for (const r of s.ladder) {
+    if (!r.n || bound(r.label) > 15000) continue;
+    const cov = r.with_1y_data / r.n;
+    if (!trough || cov < trough.cov) trough = { cov, label: r.label, n: r.n, m: r.with_1y_data };
+  }
+  $("h1-figure").textContent = trough ? pct(1 - trough.cov, 0) : "n/a";
 
   /* ---- the four figures ----
      The hero already carries the 77%, so repeating it here would make the
@@ -1051,6 +1408,36 @@ async function main() {
     `<text class="axis-label" x="${PAD_L}" y="${H - 5}">rank 1</text>` +
     `<text class="axis-label end" x="${W - PAD_R}" y="${H - 5}">rank ${num(summary.total_listed)}</text>`;
 
+  /* ---- kurva interaktif: hover menampilkan slice, klik melompat ke baris ---- */
+  const curveSvg = $("curve-svg");
+  const curveTip = $("curve-tip");
+  const sliceAt = (evt) => {
+    const r = curveSvg.getBoundingClientRect();
+    const xvb = ((evt.clientX - r.left) / r.width) * W;
+    const k = Math.round(((xvb - PAD_L) / plotW) * (cov.length - 1));
+    return Math.max(0, Math.min(cov.length - 1, k));
+  };
+  curveSvg.style.cursor = "crosshair";
+  curveSvg.addEventListener("mousemove", (evt) => {
+    const row = s.ladder[sliceAt(evt)];
+    if (!row) return;
+    curveTip.querySelector("b").textContent = row.label;
+    curveTip.querySelector(".dim").textContent =
+      num(row.with_1y_data) + " of " + num(row.n) + " coins have a year of history \u00b7 median " +
+      signed(row.median_change_pct, 0) + " \u00b7 " + pct(row.share_down_90, 0) + " fell 90%+";
+    curveTip.style.left = Math.min(window.innerWidth - 280, evt.clientX + 14) + "px";
+    curveTip.style.top = (evt.clientY + 14) + "px";
+    curveTip.style.opacity = 1;
+  });
+  curveSvg.addEventListener("mouseleave", () => { curveTip.style.opacity = 0; });
+  curveSvg.addEventListener("click", (evt) => {
+    const cohort = document.querySelectorAll("#ladder .cohort")[sliceAt(evt)];
+    if (!cohort) return;
+    cohort.scrollIntoView({ behavior: "smooth", block: "center" });
+    cohort.classList.add("flash");
+    setTimeout(() => cohort.classList.remove("flash"), 1600);
+  });
+
   /* ---- the ladder ----
      One track per slice, three segments, all measured in coins rather than in
      percentages of different denominators. The previous version plotted
@@ -1133,8 +1520,7 @@ async function main() {
      address on a different venue. Labelling them by pair alone made the table
      look like duplicated rows, so the pair and the venue are both shown and
      the address is kept underneath for anyone who wants to verify one. */
-  const pools = (data.pools || []).slice()
-    .sort((a, b) => b.coffin_score - a.coffin_score);
+  const pools = (data.pools || []).slice();
 
   /* The census is printed as a full reconciliation now, because an earlier
      version said "220 censused, 201 rejected, 16 shown" and left three pools
@@ -1143,7 +1529,7 @@ async function main() {
      so the page cannot drift out of agreement with the data. */
   const census = data.pool_census || {};
 
-  $("pools-body").innerHTML = pools.map((p) => {
+  function poolRow(p) {
     const drawdown = p.price_drawdown == null
       ? "n/a"
       : (p.price_drawdown < 0.005 ? "at high" : "\u2212" + (p.price_drawdown * 100).toFixed(0) + "%");
@@ -1161,12 +1547,132 @@ async function main() {
         <td>${usd(p.reserve_usd)}</td>
         <td>${p.coffin_score.toFixed(2)}</td>
       </tr>`;
-  }).join("");
-
-  if (!pools.length) {
-    $("pools-body").innerHTML =
-      '<tr><td colspan="5">No pool has enough history to judge yet.</td></tr>';
   }
+
+  let poolSort = "score";
+  let poolStatus = "all";
+  const poolSortKey = {
+    score: (p) => p.coffin_score ?? -1,
+    drawdown: (p) => p.price_drawdown ?? -1,
+    reserve: (p) => p.reserve_usd ?? -1,
+    name: (p) => p.name,
+  };
+
+  function renderPools() {
+    const list = pools
+      .filter((p) => poolStatus === "all" || p.status === poolStatus)
+      .sort((a, b) => poolSort === "name"
+        ? String(poolSortKey.name(a)).localeCompare(String(poolSortKey.name(b)))
+        : poolSortKey[poolSort](b) - poolSortKey[poolSort](a));
+    $("pools-body").innerHTML = list.length
+      ? list.map(poolRow).join("")
+      : '<tr><td colspan="5">No pool matches this filter.</td></tr>';
+    applySearch($("search").value);
+  }
+
+  /* ---- pencarian: filter tabel pool, sorot kecocokan di seluruh halaman ---- */
+  const searchInput = $("search");
+  const searchCount = $("search-count");
+  /* baris dibaca ulang tiap pencarian: tabel bisa di-sort/filter lebih dulu */
+  const poolRowsNow = () =>
+    [...document.querySelectorAll("#pools-body tr")].map((tr) => {
+      const nameEl = tr.querySelector(".pool-name");
+      return { tr, nameEl, name: nameEl ? nameEl.textContent.toLowerCase() : "" };
+    });
+
+  function unwrapMarks() {
+    document.querySelectorAll("mark.hit").forEach((m) => {
+      const parent = m.parentNode;
+      parent.replaceChild(document.createTextNode(m.textContent), m);
+      parent.normalize();
+    });
+  }
+
+  function markText(el, q) {
+    if (!el) return;
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const i = node.nodeValue.toLowerCase().indexOf(q);
+      if (i < 0) continue;
+      const range = document.createRange();
+      range.setStart(node, i);
+      range.setEnd(node, i + q.length);
+      const mark = document.createElement("mark");
+      mark.className = "hit";
+      range.surroundContents(mark);
+    }
+  }
+
+  function applySearch(raw) {
+    const q = raw.trim().toLowerCase();
+    unwrapMarks();
+    const rows = poolRowsNow();
+    if (!q) {
+      rows.forEach(({ tr }) => tr.classList.remove("search-hidden"));
+      searchCount.textContent = "";
+      return;
+    }
+    let shownPools = 0;
+    rows.forEach(({ tr, nameEl, name }) => {
+      const hit = name.includes(q);
+      tr.classList.toggle("search-hidden", !hit);
+      if (hit) {
+        shownPools++;
+        markText(nameEl, q);
+      }
+    });
+    let shownCoins = 0;
+    document.querySelectorAll("#conc-list .bucket, #buckets-list .bucket").forEach((row) => {
+      if (row.textContent.toLowerCase().includes(q)) {
+        shownCoins++;
+        markText(row.querySelector(".label"), q);
+      }
+    });
+    searchCount.textContent = `${shownPools} pool \u00b7 ${shownCoins} coin rows`;
+  }
+
+  searchInput.addEventListener("input", () => applySearch(searchInput.value));
+  searchInput.addEventListener("keydown", (evt) => {
+    if (evt.key !== "Enter") return;
+    const first = document.querySelector("#pools-body tr:not(.search-hidden)");
+    if (first) first.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  document.addEventListener("keydown", (evt) => {
+    if (evt.key === "/" && document.activeElement !== searchInput) {
+      evt.preventDefault();
+      searchInput.focus();
+    }
+  });
+
+  /* ---- kontrol tabel pool: sort + filter status ---- */
+  const controls = $("pool-controls");
+  const statuses = ["all", ...new Set(pools.map((p) => p.status))];
+  controls.innerHTML =
+    '<span class="ctl-label">sort</span>' +
+    ["score", "drawdown", "reserve", "name"]
+      .map((k) => `<button type="button" class="chip" data-sort="${k}">${k}</button>`).join("") +
+    '<span class="ctl-label">status</span>' +
+    statuses.map((x) => `<button type="button" class="chip" data-status="${x}">${x}</button>`).join("");
+
+  const syncChips = () => {
+    controls.querySelectorAll("button").forEach((x) => {
+      x.classList.toggle("on",
+        (x.dataset.sort && x.dataset.sort === poolSort) ||
+        (x.dataset.status && x.dataset.status === poolStatus));
+    });
+  };
+  controls.addEventListener("click", (evt) => {
+    const b = evt.target.closest("button");
+    if (!b) return;
+    if (b.dataset.sort) poolSort = b.dataset.sort;
+    if (b.dataset.status) poolStatus = b.dataset.status;
+    syncChips();
+    renderPools();
+  });
+  syncChips();
+  renderPools();
 
   $("pools-standfirst").textContent =
     "Liquidity is not price. A pool can hold millions and still be dying, if what " +
@@ -1257,9 +1763,68 @@ async function main() {
   $("build-stamp").textContent = stamp
     ? stamp.toLocaleString("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" }) + " UTC"
     : "this build";
+
+  /* ---- verifier anchor: baca memo onchain dari devnet publik ----
+     Tidak mempercayai halaman ini: signature diambil dari input, memo dibaca
+     langsung dari RPC, lalu dibandingkan dengan digest yang dirender di sini. */
+  const VERIFY_RPC = "https://api.devnet.solana.com";
+  const verifyOut = $("verify-result");
+  async function verifyAnchor() {
+    const sig = $("anchor-sig").value.trim();
+    verifyOut.className = "";
+    if (!/^[1-9A-HJ-NP-Za-km-z]{64,88}$/.test(sig)) {
+      verifyOut.textContent = "that does not look like a base58 signature";
+      verifyOut.classList.add("bad");
+      return;
+    }
+    verifyOut.textContent = "reading devnet\u2026";
+    try {
+      const res = await fetch(VERIFY_RPC, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          jsonrpc: "2.0", id: 1, method: "getTransaction",
+          params: [sig, { encoding: "json", maxSupportedTransactionVersion: 0 }],
+        }),
+      });
+      const payload = await res.json();
+      const tx = payload.result;
+      if (!tx) {
+        verifyOut.textContent = "no transaction with that signature on devnet";
+        verifyOut.classList.add("bad");
+        return;
+      }
+      if (tx.meta && tx.meta.err) {
+        verifyOut.textContent = "that transaction failed onchain";
+        verifyOut.classList.add("bad");
+        return;
+      }
+      const memoLine = (tx.meta && tx.meta.logMessages || []).find((l) => /Memo \(len \d+\)/.test(l));
+      const m = memoLine && memoLine.match(/sha256:([0-9a-f]{64})/);
+      if (!m) {
+        verifyOut.textContent = "no sha256 memo in that transaction";
+        verifyOut.classList.add("bad");
+        return;
+      }
+      const onchain = m[1];
+      if (onchain === data.digest) {
+        verifyOut.textContent = "match \u2014 onchain " + onchain.slice(0, 12) + "\u2026 equals this page's digest";
+        verifyOut.classList.add("ok");
+      } else {
+        verifyOut.textContent = "mismatch \u2014 onchain " + onchain.slice(0, 12) + "\u2026 vs page " + String(data.digest).slice(0, 12) + "\u2026";
+        verifyOut.classList.add("bad");
+      }
+    } catch (err) {
+      verifyOut.textContent = "RPC unreachable (offline?): " + err.message;
+      verifyOut.classList.add("bad");
+    }
+  }
+  $("verify-btn").addEventListener("click", verifyAnchor);
+  $("anchor-sig").addEventListener("keydown", (evt) => { if (evt.key === "Enter") verifyAnchor(); });
 }
 
 main();
 </script>
+<script src="app.js"></script>
 </body>
 </html>

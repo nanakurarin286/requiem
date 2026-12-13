@@ -31,7 +31,11 @@ UA = "requiem/0.1 (+https://github.com/; research bot)"
 
 # Measured, not guessed: 6 rapid calls produced a 429. 6.2s between calls stayed
 # clean across a 20-call sweep. The jitter keeps two processes from lockstepping.
-MIN_GAP = {"api.coingecko.com": 6.2, "api.geckoterminal.com": 2.1}
+MIN_GAP = {
+    "api.coingecko.com": 6.2,
+    "pro-api.coingecko.com": 0.25,   # pro tier allows 500 RPM
+    "api.geckoterminal.com": 2.1,
+}
 
 # Permanent-for-this-tier failures. Retrying these only burns the budget.
 NO_RETRY_CODES = {401, 403, 404}
@@ -40,6 +44,7 @@ NO_RETRY_CODES = {401, 403, 404}
 # failing, so the project runs on a fresh clone with no secrets at all.
 KEY_ENV = {
     "api.coingecko.com": "COINGECKO_API_KEY",
+    "pro-api.coingecko.com": "COINGECKO_API_KEY",
     "api.geckoterminal.com": "COINGECKO_API_KEY",
 }
 
@@ -120,10 +125,12 @@ class Client:
 
         key = os.environ.get(KEY_ENV.get(host, ""), "").strip()
         if key:
-            # Pro host needs a different path prefix and header; the public
-            # hosts accept the demo header and simply ignore it.
-            headers["x-cg-demo-api-key"] = key
-            headers["x-cg-pro-api-key"] = key
+            # Each host wants exactly one header: sending both makes the pro
+            # host answer 400 (error 10011, "you are using a Demo key").
+            if host == "pro-api.coingecko.com":
+                headers["x-cg-pro-api-key"] = key
+            else:
+                headers["x-cg-demo-api-key"] = key
 
         last_error: Exception | None = None
         for attempt in range(self.max_retries + 1):
@@ -203,7 +210,8 @@ class Client:
 # underscore/dash wrong in a way that silently returns an empty list.
 
 GT = "https://api.geckoterminal.com/api/v2"
-CG = "https://api.coingecko.com/api/v3"
+# Pro keys must hit pro-api.coingecko.com; the env override keeps demo the default.
+CG = os.environ.get("COINGECKO_BASE_URL", "https://api.coingecko.com/api/v3").rstrip("/")
 SOLANA = "solana"
 
 # A pool census samples live quantities, so its cache must expire. Ten minutes is

@@ -14,6 +14,7 @@ they are flagged so downstream statistics can choose whether to include them.
 from __future__ import annotations
 
 import json
+import os
 import sys
 import urllib.parse
 from pathlib import Path
@@ -21,11 +22,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data" / "cache"
 OUT = ROOT / "data" / "universe.json"
+CG = os.environ.get("COINGECKO_BASE_URL", "https://api.coingecko.com/api/v3").rstrip("/")
 
 
 def page_url(page: int) -> str:
     return (
-        "https://api.coingecko.com/api/v3/coins/markets"
+        f"{CG}/coins/markets"
         "?vs_currency=usd&order=market_cap_desc&per_page=250"
         f"&page={page}&price_change_percentage=1y"
     )

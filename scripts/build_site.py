@@ -184,6 +184,31 @@ def main() -> int:
                 ) = observation_window(connection)
 
     now = int(time.time())
+    # Indeks koin ringkas untuk fitur interaktif (sertifikat, explorer, ticker).
+    # Dipisah dari data.json supaya digest halaman tidak berubah oleh ukurannya.
+    coins_index = []
+    for c in coins:
+        # "Umur" = tahun kemunculan harga tertua di catatan CoinGecko
+        # (min dari tanggal ATH/ATL), karena genesis_date cuma ada untuk
+        # segelintir koin.
+        dates = [d[:4] for d in (c.get("atl_date"), c.get("ath_date")) if d and d[:4].isdigit()]
+        coins_index.append({
+            "id": c.get("id"), "s": c.get("symbol") or "", "n": c.get("name") or "",
+            "r": c.get("market_cap_rank"), "p": c.get("current_price"),
+            "y": c.get("price_change_percentage_1y_in_currency"),
+            "ath": c.get("ath"), "ad": c.get("ath_change_percentage"),
+            "cap": c.get("market_cap"),
+            "g": int(min(dates)) if dates else None,
+        })
+    coins_index.sort(key=lambda c: (c["r"] is None, c["r"] or 1 << 30))
+    (WEB / "coins.json").write_text(json.dumps(coins_index, separators=(",", ":")))
+
+    # Provenansi anchor terakhir: bukti yang sudah dibroadcast, bukan klaim.
+    anchor_note = None
+    if DB.exists():
+        with store.session(DB) as connection:
+            anchor_note = store.latest_anchor(connection)
+
     payload = {
         "built_at": now,
         "built_at_iso": datetime.fromtimestamp(now, timezone.utc).isoformat(),
@@ -196,6 +221,7 @@ def main() -> int:
         "observation_cadence_hours": observation_cadence_hours,
         "history_cap_days": HISTORY_CAP_DAYS,
         "censused": connection_counts,
+        "anchor": anchor_note,
         "capabilities": {
             "onchain_anomaly_feed": True,
             "death_prediction": False,
@@ -219,11 +245,23 @@ def main() -> int:
     digest = digest_of({
         key: value
         for key, value in payload.items()
-        if key not in ("built_at", "built_at_iso", "censused")
+        if key not in ("built_at", "built_at_iso", "censused", "anchor")
     })
     payload["digest"] = digest
 
     WEB.mkdir(parents=True, exist_ok=True)
+    # String kanonik yang persis di-hash, supaya browser bisa menghitung ulang
+    # SHA-256 atas teks yang sama (bukan hasil parse ulang yang bisa beda format).
+    canonical = json.dumps(
+        {
+            key: value
+            for key, value in payload.items()
+            if key not in ("built_at", "built_at_iso", "censused", "anchor", "digest")
+        },
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    (WEB / "canonical.json").write_text(canonical)
     (WEB / "data.json").write_text(json.dumps(payload, indent=1))
 
     if DB.exists():

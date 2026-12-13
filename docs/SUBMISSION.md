@@ -26,14 +26,17 @@ qualifies as new work.
 
 ## Still to produce
 
-- [ ] **Live URL.** The page is static (`index.html` + `data.json`), so any static
-      host works. Options that need no build step: Cloudflare Pages, Netlify
-      Drop, Vercel, GitHub Pages. GitHub Pages is the least friction once the
-      repo is public: Settings → Pages → deploy from `main` / root, then move
-      `web/` to the site root or set the Pages folder to `/web`.
-- [ ] **Demo video, max 3 minutes.** Script below.
-- [ ] **A real anchor signature on devnet** (or mainnet-beta) pasted into the
-      README, with a Solana Explorer link.
+- [x] **Live URL**: <https://nanakurarin286.github.io/requiem/> (GitHub Pages,
+      branch `gh-pages`). Semua file ikut terdeploy: index.html, app.js,
+      data.json, coins.json, canonical.json, fonts/. Diuji di URL live: live
+      wire fetch CoinGecko, explorer, sertifikat, dan verifikasi hash MATCH.
+- [x] **Demo video, max 3 minutes.** Script below; the 89s cut recorded from
+      the live URL is `docs/requiem-demo-live.mp4`.
+- [x] **A real anchor signature on devnet**: `5CmBzXpgjLD8gQSsWnruRM4wMAhpAqQiJsReFXUyyn4hD7GUyAS8dkVnfnbJtqkRCixPRSqqzJ6MnEBZZa8sn6st`
+      ([Explorer](https://explorer.solana.com/tx/5CmBzXpgjLD8gQSsWnruRM4wMAhpAqQiJsReFXUyyn4hD7GUyAS8dkVnfnbJtqkRCixPRSqqzJ6MnEBZZa8sn6st?cluster=devnet)),
+      memo `requiem/site/v1 sha256:02e7ca7f…`, pasted into the README.
+- [x] **Demo video** (89s, recorded from the live URL): `docs/requiem-demo-live.mp4`.
+      Older cut: `docs/requiem-demo.mp4` (96s).
 
 ## Demo video script (3 min)
 

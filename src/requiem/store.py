@@ -407,3 +407,25 @@ def recent_reports(connection: sqlite3.Connection, kind: str, limit: int = 20) -
     return connection.execute(
         "SELECT * FROM reports WHERE kind = ? ORDER BY created_at DESC LIMIT ?", (kind, limit)
     ).fetchall()
+
+
+def latest_anchor(connection: sqlite3.Connection) -> dict | None:
+    """Anchor terakhir yang benar-benar dibroadcast, dengan tautan explorer.
+
+    Dibaca dari reports.anchored_sig, jadi hanya bukti onchain yang sudah ada
+    yang bisa muncul di halaman - bukan niat anchor yang belum dikirim.
+    """
+    row = connection.execute(
+        "SELECT sha256, anchored_sig, created_at FROM reports "
+        "WHERE anchored_sig IS NOT NULL AND anchored_sig != '' "
+        "ORDER BY created_at DESC LIMIT 1"
+    ).fetchone()
+    if not row:
+        return None
+    return {
+        "digest": row["sha256"],
+        "signature": row["anchored_sig"],
+        "explorer": (
+            f"https://explorer.solana.com/tx/{row['anchored_sig']}?cluster=devnet"
+        ),
+    }

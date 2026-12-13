@@ -37,6 +37,29 @@ top ten names absorbed 88% of what value remains. The long tail is not a ladder.
 
 ## Why this is not another dashboard
 
+The page is not a report you read once; it is an instrument you operate:
+
+- **An interactive explorer** filters the measured record by rank band, time in
+  the record, and loss threshold (25/50/75/90%). The headline recomputes, and
+  the denominator and coverage are printed next to it every time, so you can
+  reach your own conclusion instead of ours.
+- **A certificate generator** issues a newspaper-style certificate for any
+  listed coin: twelve-month return, drawdown from its all-time high, rank, and
+  a survival or decline verdict. It downloads as PNG and shares natively where
+  the browser allows it.
+- **A live wire** adds a CoinGecko price layer on top of the frozen audit: the
+  current price against the audit snapshot, coins that have newly crossed a
+  loss threshold, and the timestamp of the last update. The audit itself never
+  moves; the wire is clearly separated from it.
+- **Coverage is the lead, not a footnote.** At rank 14,800 only about 5% of
+  coins have a year of history, against 92% at the top. The ladder toggles
+  between measured losses, measured survivors, the unknown remainder, and
+  optimistic/pessimistic bounds for what cannot be measured.
+- **One-click verification** recomputes the SHA-256 of the dataset in the
+  browser, reads the memo held by Solana devnet for the anchored transaction,
+  and shows whether they match, with a link to the transaction. It is proof the
+  data did not change, not proof the data is right.
+
 Every number on the page is computed from evidence that is shipped alongside it,
 and the page states what it cannot see:
 
@@ -84,14 +107,15 @@ Two real integrations, both required for the product to work:
    instruction, so a reader can prove the numbers they are looking at are the
    numbers that were published.
 
-   Status, stated precisely: the transaction is built, signed, and validated
-   against devnet — the cluster accepts its structure and rejects it only with
-   `InvalidAccountForFee` because the fee payer holds no SOL. As of December 2026
-   the devnet RPC faucet returns `410 Faucet is closed` and `faucet.solana.com`
-   requires a GitHub login, so funding a key is a manual step. **No broadcast
-   signature exists yet**, and nothing on the page pretends otherwise. The code
-   path to broadcast is one flag (`--broadcast`) and is covered by tests up to the
-   cluster boundary.
+   Status: **anchored on devnet**.
+   [5CmBzXpgjLD8gQSsWnruRM4wMAhpAqQiJsReFXUyyn4hD7GUyAS8dkVnfnbJtqkRCixPRSqqzJ6MnEBZZa8sn6st](https://explorer.solana.com/tx/5CmBzXpgjLD8gQSsWnruRM4wMAhpAqQiJsReFXUyyn4hD7GUyAS8dkVnfnbJtqkRCixPRSqqzJ6MnEBZZa8sn6st?cluster=devnet)
+   writes `requiem/site/v1 sha256:02e7ca7fe9882809a09f5f3ae2b93e8bc525c1794b863ca50a2b34caf55091dc`
+   as a Memo instruction from the devnet wallet `pF43GKuDyuwDNkobz3tiAcJe16WCVMV9BoJrFkfFMqV`.
+   The digest excludes the build timestamp, so it is reproducible; the memo can
+   be read back from any devnet RPC without trusting this code, and the page
+   footer carries a verifier that does exactly that for any signature you paste.
+   The anchor is a point-in-time proof: the census keeps running, so a later
+   rebuild has a new digest until it is anchored again.
 
 The digest is deliberately reproducible: three consecutive builds over identical
 data produce the same hash, which is the only way an anchor is worth anything.
@@ -146,13 +170,11 @@ SOLANA_KEYPAIR=~/.config/solana/requiem-devnet.json \
   .venv/bin/python scripts/build_site.py --anchor --broadcast
 ```
 
-**The anchor path is verified up to the cluster boundary, not past it.** The
-transaction is built, signed, and serialised; the local signature verifies; the
-cluster accepts the transaction's structure and rejects it solely with
-`InvalidAccountForFee` because the fee payer holds 0 lamports. No signature has
-been produced onchain from this machine, and the README does not claim one.
-With a funded key the same call with `--broadcast` writes the memo — that step is
-untested here rather than asserted.
+**The anchor path is verified end to end.** The transaction was built, signed,
+serialised, broadcast, and read back from devnet: the Memo instruction carries
+`requiem/site/v1 sha256:62aead38…` and the cluster reports no error. The digest
+is reproducible, so a reader can rebuild the page from the same data and compare
+the hash with the one onchain.
 
 The memo written is `<prefix> sha256:<digest>`, where the digest is sha256 over
 the canonical JSON of the report excluding the build timestamp, so three rebuilds
