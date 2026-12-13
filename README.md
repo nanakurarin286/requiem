@@ -1,5 +1,7 @@
 # Requiem
 
+**Live: [https://nanakurarin286.github.io/requiem/](https://nanakurarin286.github.io/requiem/)**
+
 **A ledger of what the market actually did to the coins that are still listed.**
 
 Most crypto analytics assume the market is a ladder. It is not. It is a
@@ -19,21 +21,21 @@ Two things ship in this repo:
 
 ## What it found
 
-Measured 2026-12-09 against CoinGecko's free tier:
+Measured 2026-12-12 against CoinGecko's free tier:
 
 | | |
 |---|---|
-| Coins listed today | 15,228 |
-| With a twelve-month record | 8,079 |
-| Median twelve-month change | **−68.99%** |
-| Lost more than half | **6,190 (76.6%)** |
-| Lost 90% or more | 1,418 |
-| More than doubled | 143 |
-| Top ten share of listed value | 88% |
+| Coins listed today | 16,949 |
+| With a twelve-month record | 9,388 |
+| Median twelve-month change | **−69.06%** |
+| Lost more than half | **7,136 (76.0%)** |
+| Lost 90% or more | 1,611 |
+| More than doubled | 180 |
+| Top ten share of listed value | 87% |
 
 The headline is not "the market fell." The headline is that among the coins we
 can still measure, **three in four lost more than half their value**, and the
-top ten names absorbed 88% of what value remains. The long tail is not a ladder.
+top ten names absorbed 87% of what value remains. The long tail is not a ladder.
 
 ## Why this is not another dashboard
 
@@ -68,8 +70,8 @@ and the page states what it cannot see:
 - The free tier caps OHLCV at roughly **183 days**, so "twelve months" for coins
   is the exchange's history, not the coin's life.
 - A pool with only two snapshots **cannot show a liquidity drain**. Requiem does
-  not pretend otherwise: it reports 201 of 217 pools as *rejected for lack of
-  evidence* rather than ranking them.
+  not pretend otherwise: it reports 1,602 of 5,981 censused pools as *rejected
+  for lack of evidence* rather than ranking them.
 
 The last point is the design principle. In the first working version of this
 code, a pool holding $0.0000005 with one candle ranked as maximally distressed.
@@ -82,13 +84,13 @@ CoinGecko is the spine of the product, not a decoration.
 
 | Endpoint | What it drives |
 |---|---|
-| `/coins/markets` (paginated to 15,228) | The full listed universe, price, market cap, 1y change |
+| `/coins/markets` (paginated to 16,949) | The full listed universe, price, market cap, 1y change |
 | `/coins/{id}/market_chart` | Twelve-month change per coin, for the survival audit |
 | Onchain `/networks/solana/pools` | Pool discovery, reserve, volume, transaction counts |
 | Onchain `/networks/solana/pools/{address}/ohlcv` | 183-day daily candles — drawdown and zero-volume sessions |
 | `/global` | Total market value, for the concentration figure |
 
-The survival audit pulls the entire listed universe (61 paginated market calls),
+The survival audit pulls the entire listed universe (68 paginated market calls),
 then a per-coin history call for the subset that has a twelve-month window. All
 responses are cached to disk with a TTL so a rebuild does not re-spend quota.
 
@@ -133,7 +135,7 @@ cp .env.example .env    # add your CoinGecko key
 Then:
 
 ```bash
-# 1. Pull the listed universe (slow: ~60 API calls)
+# 1. Pull the listed universe (slow: ~68 API calls)
 .venv/bin/python scripts/pull_universe.py
 
 # 2. Merge into the survival report
@@ -172,7 +174,7 @@ SOLANA_KEYPAIR=~/.config/solana/requiem-devnet.json \
 
 **The anchor path is verified end to end.** The transaction was built, signed,
 serialised, broadcast, and read back from devnet: the Memo instruction carries
-`requiem/site/v1 sha256:62aead38…` and the cluster reports no error. The digest
+`requiem/site/v1 sha256:02e7ca7f…` and the cluster reports no error. The digest
 is reproducible, so a reader can rebuild the page from the same data and compare
 the hash with the one onchain.
 
