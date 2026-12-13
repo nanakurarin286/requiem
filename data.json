@@ -1,0 +1,2810 @@
+{
+ "built_at": 1797118571,
+ "built_at_iso": "2026-12-12T23:36:11+00:00",
+ "survival": {
+  "kind": "survivorship",
+  "source": "coingecko /coins/markets",
+  "caveat": "Survivors only. This audits coins CoinGecko still lists today and cannot see the ones that were delisted entirely, so real losses are worse than these figures, not better.",
+  "summary": {
+   "total_listed": 16949,
+   "with_1y_data": 9388,
+   "unknown_1y": 7561,
+   "coverage": 0.5539,
+   "lost_over_half": {
+    "n": 7136,
+    "share_of_known": 0.7601
+   },
+   "lost_over_ninety": {
+    "n": 1611,
+    "share_of_known": 0.1716
+   },
+   "lost_everything": {
+    "n": 31,
+    "share_of_known": 0.0033
+   },
+   "doubled_or_more": {
+    "n": 180,
+    "share_of_known": 0.0192
+   },
+   "median_change_pct": -69.06,
+   "mean_change_pct": 503217146116189.8,
+   "geometric_mean_change_pct": -75.03,
+   "trimmed_mean_change_pct": -64.42,
+   "outlier_note": "The arithmetic mean is dominated by a handful of micro-cap coins that went from dust to something, so it is reported but not relied on. The median and the geometric mean are the honest summary.",
+   "market_cap_weighted_change_pct": 2834481.51,
+   "market_cap_weighted_log_change_pct": -41.35,
+   "buckets": {
+    "down_100": {
+     "label": "essentially zero (-99.9% or worse)",
+     "n": 31,
+     "share_of_known": 0.0033
+    },
+    "down_99": {
+     "label": "-99.9% to -99%",
+     "n": 207,
+     "share_of_known": 0.022
+    },
+    "down_95": {
+     "label": "-99% to -95%",
+     "n": 684,
+     "share_of_known": 0.0729
+    },
+    "down_90": {
+     "label": "-95% to -90%",
+     "n": 689,
+     "share_of_known": 0.0734
+    },
+    "down_75": {
+     "label": "-90% to -75%",
+     "n": 2227,
+     "share_of_known": 0.2372
+    },
+    "down_50": {
+     "label": "-75% to -50%",
+     "n": 3298,
+     "share_of_known": 0.3513
+    },
+    "down_25": {
+     "label": "-50% to -25%",
+     "n": 942,
+     "share_of_known": 0.1003
+    },
+    "flat_25": {
+     "label": "roughly flat (-25% to +25%)",
+     "n": 966,
+     "share_of_known": 0.1029
+    },
+    "up_100": {
+     "label": "+25% to +100%",
+     "n": 164,
+     "share_of_known": 0.0175
+    },
+    "up_100_plus": {
+     "label": "more than double",
+     "n": 180,
+     "share_of_known": 0.0192
+    }
+   }
+  },
+  "ladder": [
+   {
+    "label": "rank 1-50",
+    "n": 50,
+    "with_1y_data": 46,
+    "median_change_pct": -16.88,
+    "share_down_90": 0.0,
+    "share_up": 0.2391
+   },
+   {
+    "label": "rank 51-300",
+    "n": 250,
+    "with_1y_data": 203,
+    "median_change_pct": -38.51,
+    "share_down_90": 0.0049,
+    "share_up": 0.1724
+   },
+   {
+    "label": "rank 301-550",
+    "n": 250,
+    "with_1y_data": 185,
+    "median_change_pct": -51.07,
+    "share_down_90": 0.0216,
+    "share_up": 0.2108
+   },
+   {
+    "label": "rank 551-800",
+    "n": 250,
+    "with_1y_data": 188,
+    "median_change_pct": -57.58,
+    "share_down_90": 0.0426,
+    "share_up": 0.1383
+   },
+   {
+    "label": "rank 801-1,050",
+    "n": 250,
+    "with_1y_data": 172,
+    "median_change_pct": -59.93,
+    "share_down_90": 0.0465,
+    "share_up": 0.1337
+   },
+   {
+    "label": "rank 1,051-1,300",
+    "n": 250,
+    "with_1y_data": 185,
+    "median_change_pct": -62.29,
+    "share_down_90": 0.0595,
+    "share_up": 0.1297
+   },
+   {
+    "label": "rank 1,301-1,550",
+    "n": 250,
+    "with_1y_data": 166,
+    "median_change_pct": -62.12,
+    "share_down_90": 0.0663,
+    "share_up": 0.1265
+   },
+   {
+    "label": "rank 1,551-1,800",
+    "n": 250,
+    "with_1y_data": 183,
+    "median_change_pct": -63.38,
+    "share_down_90": 0.0492,
+    "share_up": 0.1202
+   },
+   {
+    "label": "rank 1,801-2,050",
+    "n": 250,
+    "with_1y_data": 162,
+    "median_change_pct": -60.68,
+    "share_down_90": 0.0679,
+    "share_up": 0.0926
+   },
+   {
+    "label": "rank 2,051-2,300",
+    "n": 250,
+    "with_1y_data": 159,
+    "median_change_pct": -62.04,
+    "share_down_90": 0.0818,
+    "share_up": 0.1447
+   },
+   {
+    "label": "rank 2,301-2,550",
+    "n": 250,
+    "with_1y_data": 154,
+    "median_change_pct": -61.52,
+    "share_down_90": 0.0974,
+    "share_up": 0.1234
+   },
+   {
+    "label": "rank 2,551-2,800",
+    "n": 250,
+    "with_1y_data": 158,
+    "median_change_pct": -68.87,
+    "share_down_90": 0.0949,
+    "share_up": 0.1203
+   },
+   {
+    "label": "rank 2,801-3,050",
+    "n": 250,
+    "with_1y_data": 157,
+    "median_change_pct": -70.78,
+    "share_down_90": 0.1338,
+    "share_up": 0.1019
+   },
+   {
+    "label": "rank 3,051-3,300",
+    "n": 250,
+    "with_1y_data": 158,
+    "median_change_pct": -67.36,
+    "share_down_90": 0.1646,
+    "share_up": 0.1013
+   },
+   {
+    "label": "rank 3,301-3,550",
+    "n": 250,
+    "with_1y_data": 158,
+    "median_change_pct": -71.67,
+    "share_down_90": 0.1392,
+    "share_up": 0.0886
+   },
+   {
+    "label": "rank 3,551-3,800",
+    "n": 250,
+    "with_1y_data": 149,
+    "median_change_pct": -69.27,
+    "share_down_90": 0.1812,
+    "share_up": 0.1141
+   },
+   {
+    "label": "rank 3,801-4,050",
+    "n": 250,
+    "with_1y_data": 149,
+    "median_change_pct": -68.6,
+    "share_down_90": 0.1611,
+    "share_up": 0.1208
+   },
+   {
+    "label": "rank 4,051-4,300",
+    "n": 250,
+    "with_1y_data": 155,
+    "median_change_pct": -70.84,
+    "share_down_90": 0.1871,
+    "share_up": 0.0839
+   },
+   {
+    "label": "rank 4,301-4,550",
+    "n": 250,
+    "with_1y_data": 150,
+    "median_change_pct": -68.97,
+    "share_down_90": 0.1733,
+    "share_up": 0.1133
+   },
+   {
+    "label": "rank 4,551-4,800",
+    "n": 250,
+    "with_1y_data": 161,
+    "median_change_pct": -71.09,
+    "share_down_90": 0.1739,
+    "share_up": 0.0994
+   },
+   {
+    "label": "rank 4,801-5,050",
+    "n": 250,
+    "with_1y_data": 151,
+    "median_change_pct": -74.93,
+    "share_down_90": 0.1921,
+    "share_up": 0.0728
+   },
+   {
+    "label": "rank 5,051-5,300",
+    "n": 250,
+    "with_1y_data": 168,
+    "median_change_pct": -75.24,
+    "share_down_90": 0.1905,
+    "share_up": 0.0714
+   },
+   {
+    "label": "rank 5,301-5,550",
+    "n": 250,
+    "with_1y_data": 154,
+    "median_change_pct": -76.65,
+    "share_down_90": 0.2597,
+    "share_up": 0.0779
+   },
+   {
+    "label": "rank 5,551-5,800",
+    "n": 250,
+    "with_1y_data": 173,
+    "median_change_pct": -74.4,
+    "share_down_90": 0.2312,
+    "share_up": 0.0173
+   },
+   {
+    "label": "rank 5,801-6,050",
+    "n": 250,
+    "with_1y_data": 141,
+    "median_change_pct": -73.13,
+    "share_down_90": 0.2199,
+    "share_up": 0.0284
+   },
+   {
+    "label": "rank 6,051-6,300",
+    "n": 250,
+    "with_1y_data": 164,
+    "median_change_pct": -71.07,
+    "share_down_90": 0.2012,
+    "share_up": 0.0732
+   },
+   {
+    "label": "rank 6,301-6,550",
+    "n": 250,
+    "with_1y_data": 161,
+    "median_change_pct": -71.07,
+    "share_down_90": 0.1801,
+    "share_up": 0.0435
+   },
+   {
+    "label": "rank 6,551-6,800",
+    "n": 250,
+    "with_1y_data": 157,
+    "median_change_pct": -73.56,
+    "share_down_90": 0.2293,
+    "share_up": 0.051
+   },
+   {
+    "label": "rank 6,801-7,050",
+    "n": 250,
+    "with_1y_data": 144,
+    "median_change_pct": -74.06,
+    "share_down_90": 0.2014,
+    "share_up": 0.0208
+   },
+   {
+    "label": "rank 7,051-7,300",
+    "n": 250,
+    "with_1y_data": 154,
+    "median_change_pct": -75.77,
+    "share_down_90": 0.2468,
+    "share_up": 0.026
+   },
+   {
+    "label": "rank 7,301-7,550",
+    "n": 250,
+    "with_1y_data": 161,
+    "median_change_pct": -75.4,
+    "share_down_90": 0.1863,
+    "share_up": 0.0311
+   },
+   {
+    "label": "rank 7,551-7,800",
+    "n": 250,
+    "with_1y_data": 158,
+    "median_change_pct": -76.68,
+    "share_down_90": 0.2215,
+    "share_up": 0.0443
+   },
+   {
+    "label": "rank 7,801-8,050",
+    "n": 250,
+    "with_1y_data": 153,
+    "median_change_pct": -75.34,
+    "share_down_90": 0.1438,
+    "share_up": 0.0261
+   },
+   {
+    "label": "rank 8,051-8,300",
+    "n": 250,
+    "with_1y_data": 137,
+    "median_change_pct": -74.54,
+    "share_down_90": 0.2409,
+    "share_up": 0.0146
+   },
+   {
+    "label": "rank 8,301-8,550",
+    "n": 250,
+    "with_1y_data": 128,
+    "median_change_pct": -77.34,
+    "share_down_90": 0.2656,
+    "share_up": 0.0469
+   },
+   {
+    "label": "rank 8,551-8,800",
+    "n": 250,
+    "with_1y_data": 148,
+    "median_change_pct": -73.46,
+    "share_down_90": 0.2635,
+    "share_up": 0.0203
+   },
+   {
+    "label": "rank 8,801-9,050",
+    "n": 250,
+    "with_1y_data": 142,
+    "median_change_pct": -71.27,
+    "share_down_90": 0.2324,
+    "share_up": 0.0211
+   },
+   {
+    "label": "rank 9,051-9,300",
+    "n": 250,
+    "with_1y_data": 142,
+    "median_change_pct": -73.96,
+    "share_down_90": 0.2465,
+    "share_up": 0.0141
+   },
+   {
+    "label": "rank 9,301-9,550",
+    "n": 250,
+    "with_1y_data": 142,
+    "median_change_pct": -75.59,
+    "share_down_90": 0.2394,
+    "share_up": 0.007
+   },
+   {
+    "label": "rank 9,551-9,800",
+    "n": 250,
+    "with_1y_data": 134,
+    "median_change_pct": -74.04,
+    "share_down_90": 0.2537,
+    "share_up": 0.0224
+   },
+   {
+    "label": "rank 9,801-10,050",
+    "n": 250,
+    "with_1y_data": 135,
+    "median_change_pct": -74.54,
+    "share_down_90": 0.2593,
+    "share_up": 0.0074
+   },
+   {
+    "label": "rank 10,051-10,300",
+    "n": 250,
+    "with_1y_data": 133,
+    "median_change_pct": -71.5,
+    "share_down_90": 0.1805,
+    "share_up": 0.0075
+   },
+   {
+    "label": "rank 10,301-10,550",
+    "n": 250,
+    "with_1y_data": 135,
+    "median_change_pct": -71.38,
+    "share_down_90": 0.1852,
+    "share_up": 0.0148
+   },
+   {
+    "label": "rank 10,551-10,800",
+    "n": 250,
+    "with_1y_data": 124,
+    "median_change_pct": -72.32,
+    "share_down_90": 0.2419,
+    "share_up": 0.0
+   },
+   {
+    "label": "rank 10,801-11,050",
+    "n": 250,
+    "with_1y_data": 124,
+    "median_change_pct": -74.3,
+    "share_down_90": 0.2823,
+    "share_up": 0.0161
+   },
+   {
+    "label": "rank 11,051-11,300",
+    "n": 250,
+    "with_1y_data": 127,
+    "median_change_pct": -74.69,
+    "share_down_90": 0.252,
+    "share_up": 0.0
+   },
+   {
+    "label": "rank 11,301-11,550",
+    "n": 250,
+    "with_1y_data": 115,
+    "median_change_pct": -79.18,
+    "share_down_90": 0.287,
+    "share_up": 0.0087
+   },
+   {
+    "label": "rank 11,551-11,800",
+    "n": 250,
+    "with_1y_data": 113,
+    "median_change_pct": -73.65,
+    "share_down_90": 0.2478,
+    "share_up": 0.0
+   },
+   {
+    "label": "rank 11,801-12,050",
+    "n": 250,
+    "with_1y_data": 104,
+    "median_change_pct": -78.39,
+    "share_down_90": 0.25,
+    "share_up": 0.0
+   },
+   {
+    "label": "rank 12,051-12,300",
+    "n": 250,
+    "with_1y_data": 98,
+    "median_change_pct": -74.18,
+    "share_down_90": 0.2245,
+    "share_up": 0.0
+   },
+   {
+    "label": "rank 12,301-12,550",
+    "n": 250,
+    "with_1y_data": 72,
+    "median_change_pct": -78.9,
+    "share_down_90": 0.3194,
+    "share_up": 0.0
+   },
+   {
+    "label": "rank 12,551-12,800",
+    "n": 250,
+    "with_1y_data": 72,
+    "median_change_pct": -71.9,
+    "share_down_90": 0.2778,
+    "share_up": 0.0
+   },
+   {
+    "label": "rank 12,801-13,050",
+    "n": 250,
+    "with_1y_data": 67,
+    "median_change_pct": -75.42,
+    "share_down_90": 0.2985,
+    "share_up": 0.0149
+   },
+   {
+    "label": "rank 13,051-13,300",
+    "n": 250,
+    "with_1y_data": 53,
+    "median_change_pct": -73.28,
+    "share_down_90": 0.3396,
+    "share_up": 0.0
+   },
+   {
+    "label": "rank 13,301-13,550",
+    "n": 250,
+    "with_1y_data": 57,
+    "median_change_pct": -76.1,
+    "share_down_90": 0.2632,
+    "share_up": 0.0
+   },
+   {
+    "label": "rank 13,551-13,800",
+    "n": 250,
+    "with_1y_data": 45,
+    "median_change_pct": -73.9,
+    "share_down_90": 0.2889,
+    "share_up": 0.0
+   },
+   {
+    "label": "rank 13,801-14,050",
+    "n": 250,
+    "with_1y_data": 36,
+    "median_change_pct": -75.1,
+    "share_down_90": 0.2222,
+    "share_up": 0.0
+   },
+   {
+    "label": "rank 14,051-14,300",
+    "n": 250,
+    "with_1y_data": 41,
+    "median_change_pct": -88.75,
+    "share_down_90": 0.4878,
+    "share_up": 0.0
+   },
+   {
+    "label": "rank 14,301-14,550",
+    "n": 250,
+    "with_1y_data": 21,
+    "median_change_pct": -87.2,
+    "share_down_90": 0.4286,
+    "share_up": 0.0
+   },
+   {
+    "label": "rank 14,551-14,800",
+    "n": 250,
+    "with_1y_data": 12,
+    "median_change_pct": -88.45,
+    "share_down_90": 0.5,
+    "share_up": 0.0833
+   },
+   {
+    "label": "rank 14,801-15,050",
+    "n": 250,
+    "with_1y_data": 46,
+    "median_change_pct": -64.15,
+    "share_down_90": 0.1304,
+    "share_up": 0.0217
+   },
+   {
+    "label": "rank 15,051-15,300",
+    "n": 250,
+    "with_1y_data": 231,
+    "median_change_pct": -51.21,
+    "share_down_90": 0.0433,
+    "share_up": 0.0996
+   },
+   {
+    "label": "rank 15,301-15,550",
+    "n": 250,
+    "with_1y_data": 222,
+    "median_change_pct": -54.42,
+    "share_down_90": 0.0631,
+    "share_up": 0.0676
+   },
+   {
+    "label": "rank 15,551-15,800",
+    "n": 250,
+    "with_1y_data": 218,
+    "median_change_pct": -61.34,
+    "share_down_90": 0.1284,
+    "share_up": 0.1009
+   },
+   {
+    "label": "rank 15,801-16,050",
+    "n": 250,
+    "with_1y_data": 220,
+    "median_change_pct": -61.86,
+    "share_down_90": 0.1182,
+    "share_up": 0.0773
+   },
+   {
+    "label": "rank 16,051-16,300",
+    "n": 250,
+    "with_1y_data": 219,
+    "median_change_pct": -65.96,
+    "share_down_90": 0.1233,
+    "share_up": 0.0594
+   },
+   {
+    "label": "rank 16,301-16,550",
+    "n": 250,
+    "with_1y_data": 226,
+    "median_change_pct": -68.53,
+    "share_down_90": 0.1726,
+    "share_up": 0.0929
+   },
+   {
+    "label": "rank 16,551-16,800",
+    "n": 250,
+    "with_1y_data": 112,
+    "median_change_pct": -84.92,
+    "share_down_90": 0.3929,
+    "share_up": 0.0804
+   },
+   {
+    "label": "rank 16,801-16,949",
+    "n": 149,
+    "with_1y_data": 0
+   }
+  ],
+  "concentration": {
+   "total_market_cap_usd": 1836823433482.31,
+   "coins_with_cap": 15018,
+   "top_share": 0.8727,
+   "top": [
+    {
+     "symbol": "btc",
+     "market_cap_usd": 967547862744.0,
+     "share": 0.526751
+    },
+    {
+     "symbol": "eth",
+     "market_cap_usd": 180076667007.0,
+     "share": 0.098037
+    },
+    {
+     "symbol": "usdt",
+     "market_cap_usd": 171834227612.0,
+     "share": 0.09355
+    },
+    {
+     "symbol": "usdc",
+     "market_cap_usd": 69735007652.0,
+     "share": 0.037965
+    },
+    {
+     "symbol": "bnb",
+     "market_cap_usd": 59516399583.0,
+     "share": 0.032402
+    },
+    {
+     "symbol": "xrp",
+     "market_cap_usd": 50116608922.0,
+     "share": 0.027284
+    },
+    {
+     "symbol": "sol",
+     "market_cap_usd": 34565418277.0,
+     "share": 0.018818
+    },
+    {
+     "symbol": "figr_heloc",
+     "market_cap_usd": 29371926071.0,
+     "share": 0.015991
+    },
+    {
+     "symbol": "trx",
+     "market_cap_usd": 25892841548.0,
+     "share": 0.014097
+    },
+    {
+     "symbol": "hype",
+     "market_cap_usd": 14341124470.0,
+     "share": 0.007808
+    }
+   ]
+  }
+ },
+ "pools": [
+  {
+   "address": "Fsz9NDKPg9uKsqGkkXQW7VmjHbHhAJ7ZeXcjBAm6mJ2M",
+   "name": "GUNGUN / SOL",
+   "status": "dead",
+   "coffin_score": 0.7378,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0978
+   },
+   "drain_pct": 0.9986,
+   "peak_reserve_usd": 156065.979,
+   "reserve_usd": 213.1978,
+   "reserve_corrupt": false,
+   "observed_days": 2.4,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 20961,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 99.9% from peak $156,066",
+    "only $213.20 of liquidity left"
+   ],
+   "caveats": [
+    "only 2.4 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "6JDBfkTi94zsL2bMJ7yrn4Zz3ZmsYh8bmQwQaqAa1GKw",
+   "name": "UOF / SOL",
+   "status": "dying",
+   "coffin_score": 0.7193,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0793
+   },
+   "drain_pct": 1.0,
+   "peak_reserve_usd": 30534124.5531,
+   "reserve_usd": 1060.8721,
+   "reserve_corrupt": false,
+   "observed_days": 1.15,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 21934,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 100.0% from peak $30,534,125"
+   ],
+   "caveats": [
+    "only 1.1 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "bz32evY5wFmuWL3NFzcPhWfJH6ZHfKf4CbdcjWcL58N",
+   "name": "UOF / SOL",
+   "status": "dying",
+   "coffin_score": 0.719,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.079
+   },
+   "drain_pct": 0.9987,
+   "peak_reserve_usd": 832966.7154,
+   "reserve_usd": 1086.654,
+   "reserve_corrupt": false,
+   "observed_days": 0.86,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 18467,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 99.9% from peak $832,967"
+   ],
+   "caveats": [
+    "only 0.9 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "BBnUJ2jngcbE3KVsNCW7NXWBFTMQvC59DesLvTtH5TRi",
+   "name": "AU79 / SOL",
+   "status": "dying",
+   "coffin_score": 0.7189,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0789
+   },
+   "drain_pct": 0.9995,
+   "peak_reserve_usd": 2096866.1185,
+   "reserve_usd": 1094.9958,
+   "reserve_corrupt": false,
+   "observed_days": 3.24,
+   "history_days": 3.98,
+   "oldest_candle_at": 1796774400,
+   "silent_hours": null,
+   "tx_h24": 20293,
+   "dex": "pumpswap",
+   "price_drawdown": 0.0,
+   "zero_volume_days": 0,
+   "candle_count": 1,
+   "reasons": [
+    "liquidity down 99.9% from peak $2,096,866"
+   ],
+   "caveats": [
+    "only 3.2 days of observation; trend is weak",
+    "candles only reach back 4.0 days"
+   ]
+  },
+  {
+   "address": "DAS1oDiBTKn7GSYTCKLzjB3xF4LPyZLb4MRNjQEsiHCd",
+   "name": "NOAF / SOL",
+   "status": "dying",
+   "coffin_score": 0.7189,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0789
+   },
+   "drain_pct": 0.998,
+   "peak_reserve_usd": 545927.8732,
+   "reserve_usd": 1096.6576,
+   "reserve_corrupt": false,
+   "observed_days": 2.16,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 20035,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 99.8% from peak $545,928"
+   ],
+   "caveats": [
+    "only 2.2 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "4GtPzvcLw3a5bHWNmHAtEfm1aD4tFnpY8bUitsUUM36e",
+   "name": "PayAI / SOL",
+   "status": "dying",
+   "coffin_score": 0.7187,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0787
+   },
+   "drain_pct": 0.9593,
+   "peak_reserve_usd": 27342.2258,
+   "reserve_usd": 1113.7422,
+   "reserve_corrupt": false,
+   "observed_days": 0.61,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 25986,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 95.9% from peak $27,342"
+   ],
+   "caveats": [
+    "only 0.6 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "6zHhr2MGyP3Fv3fjaVci9R7vZRD1brPPxhZvxtLRCsCQ",
+   "name": "MM / SOL",
+   "status": "dying",
+   "coffin_score": 0.7182,
+   "components": {
+    "drain": 0.4198,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0784
+   },
+   "drain_pct": 0.9496,
+   "peak_reserve_usd": 22766.1544,
+   "reserve_usd": 1147.9916,
+   "reserve_corrupt": false,
+   "observed_days": 0.61,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 43987,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 95.0% from peak $22,766"
+   ],
+   "caveats": [
+    "only 0.6 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "3kPdjXLQom6zMjyXqL1X1t3AMwEiMVcnmJLtdRVEF6zF",
+   "name": "GROKTORA / SOL",
+   "status": "dying",
+   "coffin_score": 0.7182,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0782
+   },
+   "drain_pct": 0.9968,
+   "peak_reserve_usd": 364399.4599,
+   "reserve_usd": 1163.4398,
+   "reserve_corrupt": false,
+   "observed_days": 1.47,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 20730,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 99.7% from peak $364,399"
+   ],
+   "caveats": [
+    "only 1.5 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "Gzjz3nwVaGAJ913vwrGRNmGn8zaDL3bq26rBLb6mNH75",
+   "name": "Calypsius / SOL",
+   "status": "dying",
+   "coffin_score": 0.7182,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0782
+   },
+   "drain_pct": 0.9747,
+   "peak_reserve_usd": 46137.0467,
+   "reserve_usd": 1166.162,
+   "reserve_corrupt": false,
+   "observed_days": 0.82,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 40219,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 97.5% from peak $46,137"
+   ],
+   "caveats": [
+    "only 0.8 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "76bWuH1gUsaHpLSSvR8kKRhUjAyXTdSDuHABf6TFLfm7",
+   "name": "UBF / SOL",
+   "status": "dying",
+   "coffin_score": 0.7182,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0782
+   },
+   "drain_pct": 1.0,
+   "peak_reserve_usd": 95776552.9584,
+   "reserve_usd": 1167.7817,
+   "reserve_corrupt": false,
+   "observed_days": 2.24,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 20488,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 100.0% from peak $95,776,553"
+   ],
+   "caveats": [
+    "only 2.2 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "DQvpp2BSEQYEcD24g3qspAV9TRfU8UXCLXx27EuVe9zF",
+   "name": "PREDICT / SOL",
+   "status": "dying",
+   "coffin_score": 0.7182,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0782
+   },
+   "drain_pct": 0.9547,
+   "peak_reserve_usd": 25783.1962,
+   "reserve_usd": 1167.7885,
+   "reserve_corrupt": false,
+   "observed_days": 2.66,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 29122,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 95.5% from peak $25,783"
+   ],
+   "caveats": [
+    "only 2.7 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "HAexff1xNWxhfHyiF6h3BUtyfkSw9e6eN8nfda7JXSVT",
+   "name": "XBOBOYCOTT / SOL",
+   "status": "dying",
+   "coffin_score": 0.7181,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0781
+   },
+   "drain_pct": 0.9579,
+   "peak_reserve_usd": 27835.731,
+   "reserve_usd": 1172.6061,
+   "reserve_corrupt": false,
+   "observed_days": 1.18,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 25587,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 95.8% from peak $27,836"
+   ],
+   "caveats": [
+    "only 1.2 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "94Y62aEDoapP3BReisk5qsZW14eTpC5H9dAiuZEZNMPL",
+   "name": "ENDGAME / SOL",
+   "status": "dying",
+   "coffin_score": 0.7181,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0781
+   },
+   "drain_pct": 0.9517,
+   "peak_reserve_usd": 24459.96,
+   "reserve_usd": 1180.4236,
+   "reserve_corrupt": false,
+   "observed_days": 1.9,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 22361,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 95.2% from peak $24,460"
+   ],
+   "caveats": [
+    "only 1.9 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "5doWTRTSxcBZNszFg6wMNKaBvB8XP65YhF3JVj6VSh8k",
+   "name": "USFF / SOL",
+   "status": "dying",
+   "coffin_score": 0.718,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.078
+   },
+   "drain_pct": 0.9964,
+   "peak_reserve_usd": 330015.0716,
+   "reserve_usd": 1190.1189,
+   "reserve_corrupt": false,
+   "observed_days": 0.46,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 65676,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 99.6% from peak $330,015"
+   ],
+   "caveats": [
+    "only 0.5 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "GkWKyFAHqFCurayFnDNxLtV9gtji4Cv1ncLf3vb5j4Tv",
+   "name": "FIPUNCH / SOL",
+   "status": "dying",
+   "coffin_score": 0.7179,
+   "components": {
+    "drain": 0.4198,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0782
+   },
+   "drain_pct": 0.9495,
+   "peak_reserve_usd": 23161.9039,
+   "reserve_usd": 1170.1339,
+   "reserve_corrupt": false,
+   "observed_days": 1.11,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 23466,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 94.9% from peak $23,162"
+   ],
+   "caveats": [
+    "only 1.1 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "4X17xUYwHYn7MYv1YiPW6ZedvdTVqKUXxZ4WZruRSa32",
+   "name": "FIGHT / SOL",
+   "status": "dying",
+   "coffin_score": 0.7179,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0779
+   },
+   "drain_pct": 0.9553,
+   "peak_reserve_usd": 26692.4986,
+   "reserve_usd": 1193.5116,
+   "reserve_corrupt": false,
+   "observed_days": 2.01,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 25630,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 95.5% from peak $26,692"
+   ],
+   "caveats": [
+    "only 2.0 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "6HAx5oFc2XgF5o5v6QT65AAEZgErftLTdKACaN1q9bzk",
+   "name": "PUNCH / SOL",
+   "status": "dying",
+   "coffin_score": 0.7179,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0779
+   },
+   "drain_pct": 0.9875,
+   "peak_reserve_usd": 95914.6596,
+   "reserve_usd": 1194.7874,
+   "reserve_corrupt": false,
+   "observed_days": 1.24,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 21409,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 98.8% from peak $95,915"
+   ],
+   "caveats": [
+    "only 1.2 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "AskqWdxqHy8w9JTnQYTdZJeczdSZ4y94G7J7UoccSgwi",
+   "name": "Pumpball / SOL",
+   "status": "dying",
+   "coffin_score": 0.7179,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0779
+   },
+   "drain_pct": 0.9523,
+   "peak_reserve_usd": 25053.4052,
+   "reserve_usd": 1195.6221,
+   "reserve_corrupt": false,
+   "observed_days": 2.34,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 21324,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 95.2% from peak $25,053"
+   ],
+   "caveats": [
+    "only 2.3 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "GNtJkpiQpofZHKFdMN1RcR5gi1jBCuA3fWQnZr28RBCX",
+   "name": "MoonPepe / SOL",
+   "status": "dying",
+   "coffin_score": 0.7179,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0779
+   },
+   "drain_pct": 0.9772,
+   "peak_reserve_usd": 52543.472,
+   "reserve_usd": 1199.2499,
+   "reserve_corrupt": false,
+   "observed_days": 0.78,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 36980,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 97.7% from peak $52,543"
+   ],
+   "caveats": [
+    "only 0.8 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "9WnKp2gkitWJ8BN9PrmWAKxmS6LrrxZq9cPeJk2oz4En",
+   "name": "AU79 / SOL",
+   "status": "dying",
+   "coffin_score": 0.7178,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0778
+   },
+   "drain_pct": 0.997,
+   "peak_reserve_usd": 395218.3516,
+   "reserve_usd": 1204.9309,
+   "reserve_corrupt": false,
+   "observed_days": 3.24,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 19751,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 99.7% from peak $395,218"
+   ],
+   "caveats": [
+    "only 3.2 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "BbPnYpcraveyRFL2qaHdhxxxJgfsoKhkBbh1URuZjENy",
+   "name": "TINU / SOL",
+   "status": "dying",
+   "coffin_score": 0.7178,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0778
+   },
+   "drain_pct": 0.9552,
+   "peak_reserve_usd": 26967.1182,
+   "reserve_usd": 1208.4245,
+   "reserve_corrupt": false,
+   "observed_days": 0.89,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 31534,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 95.5% from peak $26,967"
+   ],
+   "caveats": [
+    "only 0.9 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "2LvDZRTRwkdaUuPUJET7eDACtA9dtawutkwq3unqgQW3",
+   "name": "NBR / SOL",
+   "status": "dying",
+   "coffin_score": 0.7177,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0777
+   },
+   "drain_pct": 0.9966,
+   "peak_reserve_usd": 359848.2858,
+   "reserve_usd": 1222.7902,
+   "reserve_corrupt": false,
+   "observed_days": 0.74,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 19429,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 99.7% from peak $359,848"
+   ],
+   "caveats": [
+    "only 0.7 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "Fbv7cyPBN2ZxUTuCBGjZRmjBSqkqBKVydsteVKmnqFTN",
+   "name": "Dune / SOL",
+   "status": "dying",
+   "coffin_score": 0.7176,
+   "components": {
+    "drain": 0.4195,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0781
+   },
+   "drain_pct": 0.9489,
+   "peak_reserve_usd": 23024.8339,
+   "reserve_usd": 1176.9472,
+   "reserve_corrupt": false,
+   "observed_days": 1.49,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 29829,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 94.9% from peak $23,025"
+   ],
+   "caveats": [
+    "only 1.5 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "8dVvembXMVf15AH4oVUzALwfmSMrWVGSEnAg1biSh8VA",
+   "name": "NBC100 / SOL",
+   "status": "dying",
+   "coffin_score": 0.7176,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0776
+   },
+   "drain_pct": 0.965,
+   "peak_reserve_usd": 34935.0153,
+   "reserve_usd": 1224.337,
+   "reserve_corrupt": false,
+   "observed_days": 2.23,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 26126,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 96.5% from peak $34,935"
+   ],
+   "caveats": [
+    "only 2.2 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "GcfEtCbGVYTWWVMHdJ7q4z25JkTQKRhq46kGcEmg9Lce",
+   "name": "QOGE / SOL",
+   "status": "dying",
+   "coffin_score": 0.7175,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0775
+   },
+   "drain_pct": 0.9608,
+   "peak_reserve_usd": 31535.2355,
+   "reserve_usd": 1236.4506,
+   "reserve_corrupt": false,
+   "observed_days": 2.08,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 20452,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 96.1% from peak $31,535"
+   ],
+   "caveats": [
+    "only 2.1 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "5GLVuwhHAEdtKUcPhv1saMjRpioJi1a91Cs1WicsEj1A",
+   "name": "USOV / SOL",
+   "status": "dying",
+   "coffin_score": 0.7174,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0774
+   },
+   "drain_pct": 0.9967,
+   "peak_reserve_usd": 379940.1743,
+   "reserve_usd": 1245.5514,
+   "reserve_corrupt": false,
+   "observed_days": 2.67,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 19519,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 99.7% from peak $379,940"
+   ],
+   "caveats": [
+    "only 2.7 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "74XiYWeuTyJbroFb6AG97JduD4nZfzq4YCQMPNVXWXGs",
+   "name": "$QBTC / SOL",
+   "status": "dying",
+   "coffin_score": 0.7173,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0773
+   },
+   "drain_pct": 0.9596,
+   "peak_reserve_usd": 31073.2501,
+   "reserve_usd": 1256.8645,
+   "reserve_corrupt": false,
+   "observed_days": 2.14,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 23581,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 96.0% from peak $31,073"
+   ],
+   "caveats": [
+    "only 2.1 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "FH1dh5XS435wgZXnpvjiR39TWr5pocL38rtVAQbjo3UP",
+   "name": "DOF / SOL",
+   "status": "dying",
+   "coffin_score": 0.7173,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0773
+   },
+   "drain_pct": 0.9959,
+   "peak_reserve_usd": 307656.1762,
+   "reserve_usd": 1263.3125,
+   "reserve_corrupt": false,
+   "observed_days": 2.07,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 20015,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 99.6% from peak $307,656"
+   ],
+   "caveats": [
+    "only 2.1 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "2u3AirNGo3xggP941oWV9fzBXs2ba7PA5EzkwutT8451",
+   "name": "AU79 / SOL",
+   "status": "dying",
+   "coffin_score": 0.7173,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0773
+   },
+   "drain_pct": 0.9995,
+   "peak_reserve_usd": 2364613.6139,
+   "reserve_usd": 1266.3641,
+   "reserve_corrupt": false,
+   "observed_days": 2.51,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 20605,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 99.9% from peak $2,364,614"
+   ],
+   "caveats": [
+    "only 2.5 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "EUHJMcYfcUMjwp29UzfkdM9eF3NVWgLC1m7yRwif5427",
+   "name": "qrBTC / SOL",
+   "status": "dying",
+   "coffin_score": 0.717,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.077
+   },
+   "drain_pct": 0.9813,
+   "peak_reserve_usd": 69538.3002,
+   "reserve_usd": 1299.1839,
+   "reserve_corrupt": false,
+   "observed_days": 2.21,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 21399,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 98.1% from peak $69,538"
+   ],
+   "caveats": [
+    "only 2.2 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "FbokYNtkxwXFDyUAbLZ2mUUJupHGMiRcoyD7qr86CKi3",
+   "name": "UBF / SOL",
+   "status": "dying",
+   "coffin_score": 0.7168,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0768
+   },
+   "drain_pct": 0.9981,
+   "peak_reserve_usd": 694298.794,
+   "reserve_usd": 1317.7441,
+   "reserve_corrupt": false,
+   "observed_days": 2.41,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 19851,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 99.8% from peak $694,299"
+   ],
+   "caveats": [
+    "only 2.4 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "5KRxuHupfgBZoZeqBxim5tCE2JYCVneAU2ckjLWiNSvT",
+   "name": "PQC / SOL",
+   "status": "dying",
+   "coffin_score": 0.7167,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0767
+   },
+   "drain_pct": 0.9752,
+   "peak_reserve_usd": 53511.6497,
+   "reserve_usd": 1326.4967,
+   "reserve_corrupt": false,
+   "observed_days": 2.19,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 32095,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 97.5% from peak $53,512"
+   ],
+   "caveats": [
+    "only 2.2 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "2AvEJe445cFZ3gHJr9zH9MqxfemzVv2CHxcZhSJhhHC3",
+   "name": "L2P / SOL",
+   "status": "dying",
+   "coffin_score": 0.7167,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0767
+   },
+   "drain_pct": 0.9966,
+   "peak_reserve_usd": 392898.9205,
+   "reserve_usd": 1330.4437,
+   "reserve_corrupt": false,
+   "observed_days": 3.24,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 19188,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 99.7% from peak $392,899"
+   ],
+   "caveats": [
+    "only 3.2 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "236Jh6Fkn1VcUMzrErwnMdoBpoTzQfQJpKB6k5MPLWHd",
+   "name": "USOV / SOL",
+   "status": "dying",
+   "coffin_score": 0.7167,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0767
+   },
+   "drain_pct": 1.0,
+   "peak_reserve_usd": 33928737.7741,
+   "reserve_usd": 1331.8138,
+   "reserve_corrupt": false,
+   "observed_days": 2.54,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 24086,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 100.0% from peak $33,928,738"
+   ],
+   "caveats": [
+    "only 2.5 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "HCFEit8q3xkxj1GV6qRUMDLreWHHy3njtyEFQb3KEeLr",
+   "name": "CALYPSO / SOL",
+   "status": "dying",
+   "coffin_score": 0.7167,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0767
+   },
+   "drain_pct": 0.9826,
+   "peak_reserve_usd": 76596.4874,
+   "reserve_usd": 1333.6412,
+   "reserve_corrupt": false,
+   "observed_days": 1.08,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 70114,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 98.3% from peak $76,596"
+   ],
+   "caveats": [
+    "only 1.1 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "GJvNNfgX1Ym5ZDkUjb9VwqaWvoCVfwbtHbhmZkk4LJC8",
+   "name": "CHIP LOCK / SOL",
+   "status": "dying",
+   "coffin_score": 0.7166,
+   "components": {
+    "drain": 0.418,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0786
+   },
+   "drain_pct": 0.9454,
+   "peak_reserve_usd": 20571.1605,
+   "reserve_usd": 1122.9288,
+   "reserve_corrupt": false,
+   "observed_days": 0.8,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 30212,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 94.5% from peak $20,571"
+   ],
+   "caveats": [
+    "only 0.8 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "ycoqkkMxFGLoXjMJL1pCDRqTUd3Hhz7fyRzh8VCofMC",
+   "name": "RIP BLIZZ / SOL",
+   "status": "dying",
+   "coffin_score": 0.7166,
+   "components": {
+    "drain": 0.4182,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0784
+   },
+   "drain_pct": 0.9459,
+   "peak_reserve_usd": 21204.9503,
+   "reserve_usd": 1146.2848,
+   "reserve_corrupt": false,
+   "observed_days": 1.96,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 23525,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 94.6% from peak $21,205"
+   ],
+   "caveats": [
+    "only 2.0 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "DfSgsP9SNCWN4NjuGXvZ7VTkqjC54CHSpp3QB5fsYddF",
+   "name": "Cupsey / SOL",
+   "status": "dying",
+   "coffin_score": 0.7165,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0765
+   },
+   "drain_pct": 0.9855,
+   "peak_reserve_usd": 92880.0891,
+   "reserve_usd": 1346.1785,
+   "reserve_corrupt": false,
+   "observed_days": 2.73,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 21218,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 98.6% from peak $92,880"
+   ],
+   "caveats": [
+    "only 2.7 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "6WZsMoQwfnF8BocbDChFhjk6eX7tG8x6Fz9zfiY93jc8",
+   "name": "QLAUDIA / SOL",
+   "status": "dying",
+   "coffin_score": 0.7165,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0765
+   },
+   "drain_pct": 0.9813,
+   "peak_reserve_usd": 72103.191,
+   "reserve_usd": 1349.7217,
+   "reserve_corrupt": false,
+   "observed_days": 2.0,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 19189,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 98.1% from peak $72,103"
+   ],
+   "caveats": [
+    "only 2.0 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "2ag3PFrNdBY7VNKKXxpyDx9oohW5W9Wc2DKvzFnrhQgs",
+   "name": "CLAVTOSHI / SOL",
+   "status": "dying",
+   "coffin_score": 0.7165,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0765
+   },
+   "drain_pct": 0.9807,
+   "peak_reserve_usd": 69985.0862,
+   "reserve_usd": 1351.75,
+   "reserve_corrupt": false,
+   "observed_days": 1.86,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 25339,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 98.1% from peak $69,985"
+   ],
+   "caveats": [
+    "only 1.9 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "BvFNF636vwLMjyC3Fzv8s9aeS5hEDgkew2QqCBYgFwDa",
+   "name": "DOF / SOL",
+   "status": "dying",
+   "coffin_score": 0.7165,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0765
+   },
+   "drain_pct": 0.9981,
+   "peak_reserve_usd": 707285.6635,
+   "reserve_usd": 1352.379,
+   "reserve_corrupt": false,
+   "observed_days": 3.24,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 19835,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 99.8% from peak $707,286"
+   ],
+   "caveats": [
+    "only 3.2 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "5YWwd7kD3aDL9zRCBa7tFtoMVdUEqxm1tpUzKNt7MiPm",
+   "name": "RESET / SOL",
+   "status": "dying",
+   "coffin_score": 0.7164,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0764
+   },
+   "drain_pct": 0.9617,
+   "peak_reserve_usd": 35563.8914,
+   "reserve_usd": 1361.9946,
+   "reserve_corrupt": false,
+   "observed_days": 1.66,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 20560,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 96.2% from peak $35,564"
+   ],
+   "caveats": [
+    "only 1.7 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "7HeMtGSp97saxPSD5umyz9cPQDA1KbVq9hhz6uv9xfSv",
+   "name": "USOV / SOL",
+   "status": "dying",
+   "coffin_score": 0.7164,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0764
+   },
+   "drain_pct": 0.9994,
+   "peak_reserve_usd": 2199377.5724,
+   "reserve_usd": 1368.0237,
+   "reserve_corrupt": false,
+   "observed_days": 1.77,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 19759,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 99.9% from peak $2,199,378"
+   ],
+   "caveats": [
+    "only 1.8 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "FXcydxGeshsAw9FddHnBoV7aHFDCasXpyrebnGYNYKGt",
+   "name": "CLAWDE / SOL",
+   "status": "dying",
+   "coffin_score": 0.7163,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0763
+   },
+   "drain_pct": 0.9836,
+   "peak_reserve_usd": 83278.3307,
+   "reserve_usd": 1369.5913,
+   "reserve_corrupt": false,
+   "observed_days": 2.73,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 20743,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 98.4% from peak $83,278"
+   ],
+   "caveats": [
+    "only 2.7 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "7XBeVNcKBKCynX1fGSR7Rh7qHmFZy8NVeH2CHbaUyVTL",
+   "name": "AU79 / SOL",
+   "status": "dying",
+   "coffin_score": 0.7163,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0763
+   },
+   "drain_pct": 0.9991,
+   "peak_reserve_usd": 1545568.072,
+   "reserve_usd": 1374.5182,
+   "reserve_corrupt": false,
+   "observed_days": 2.28,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 20696,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 99.9% from peak $1,545,568"
+   ],
+   "caveats": [
+    "only 2.3 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "2su3hchQzE8isFun76BbtzZAcNszkorcsed8PT3vAHfH",
+   "name": "ABR / SOL",
+   "status": "dying",
+   "coffin_score": 0.7163,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0763
+   },
+   "drain_pct": 0.9983,
+   "peak_reserve_usd": 821820.3328,
+   "reserve_usd": 1376.4913,
+   "reserve_corrupt": false,
+   "observed_days": 3.24,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 20162,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 99.8% from peak $821,820"
+   ],
+   "caveats": [
+    "only 3.2 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "5VWqgNcMJXfcSzgFBTKeciRK4jdHigJKX4pGsf1tUe3A",
+   "name": "MOONCAT / SOL",
+   "status": "dying",
+   "coffin_score": 0.7162,
+   "components": {
+    "drain": 0.4176,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0785
+   },
+   "drain_pct": 0.9446,
+   "peak_reserve_usd": 20445.2508,
+   "reserve_usd": 1132.6443,
+   "reserve_corrupt": false,
+   "observed_days": 1.19,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 20758,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 94.5% from peak $20,445"
+   ],
+   "caveats": [
+    "only 1.2 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "6jzoSaR2PmbV1SeAZmswFzEwQgf2mEUNzVr8Hnue6k7x",
+   "name": "AU79 / SOL",
+   "status": "dying",
+   "coffin_score": 0.7162,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0762
+   },
+   "drain_pct": 0.9995,
+   "peak_reserve_usd": 2804776.5857,
+   "reserve_usd": 1384.293,
+   "reserve_corrupt": false,
+   "observed_days": 2.73,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 19889,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 100.0% from peak $2,804,777"
+   ],
+   "caveats": [
+    "only 2.7 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "4rvsQ4PGykesXWdbPaeqp8zzTShCXV4Puep18z5gFgcZ",
+   "name": "GOTF / SOL",
+   "status": "dying",
+   "coffin_score": 0.716,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.076
+   },
+   "drain_pct": 0.9982,
+   "peak_reserve_usd": 761013.6375,
+   "reserve_usd": 1406.0434,
+   "reserve_corrupt": false,
+   "observed_days": 2.23,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 19959,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 99.8% from peak $761,014"
+   ],
+   "caveats": [
+    "only 2.2 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "8LRRZjca6D91B2zovK24AHcSzoJSF6Ny5eReBeMeBZJF",
+   "name": "AU79 / SOL",
+   "status": "dying",
+   "coffin_score": 0.716,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.076
+   },
+   "drain_pct": 0.9987,
+   "peak_reserve_usd": 1120114.5287,
+   "reserve_usd": 1416.7703,
+   "reserve_corrupt": false,
+   "observed_days": 3.24,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 44663,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 99.9% from peak $1,120,115"
+   ],
+   "caveats": [
+    "only 3.2 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "Ak4kGMJ9qi8vSU6q19oa9dx4tpuMdsuEjTxKCZ79ixNo",
+   "name": "QWOJAK / SOL",
+   "status": "dying",
+   "coffin_score": 0.7159,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0759
+   },
+   "drain_pct": 0.9782,
+   "peak_reserve_usd": 65135.7096,
+   "reserve_usd": 1418.7301,
+   "reserve_corrupt": false,
+   "observed_days": 1.87,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 26522,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 97.8% from peak $65,136"
+   ],
+   "caveats": [
+    "only 1.9 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "HpHVgYFGpr7oH5v3w8DEJP2GiyRAyWa4xe77T51LNd9E",
+   "name": "HOLD / SOL",
+   "status": "dying",
+   "coffin_score": 0.7157,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0757
+   },
+   "drain_pct": 0.995,
+   "peak_reserve_usd": 289499.0739,
+   "reserve_usd": 1446.803,
+   "reserve_corrupt": false,
+   "observed_days": 2.73,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 20095,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 99.5% from peak $289,499"
+   ],
+   "caveats": [
+    "only 2.7 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "68UdZvybFWAZMkK3gza2K6n54jpRT1eSvoaagt8HGWQo",
+   "name": "STILLLEGAL / SOL",
+   "status": "dying",
+   "coffin_score": 0.7156,
+   "components": {
+    "drain": 0.4199,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0757
+   },
+   "drain_pct": 0.9498,
+   "peak_reserve_usd": 28966.3064,
+   "reserve_usd": 1454.6737,
+   "reserve_corrupt": false,
+   "observed_days": 2.18,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 21098,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 95.0% from peak $28,966"
+   ],
+   "caveats": [
+    "only 2.2 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "Fhi826UMDGRQT5ydTh7EmGPH4Bb6MYzcRAswTKdaxSba",
+   "name": "Treasures / SOL",
+   "status": "dying",
+   "coffin_score": 0.7155,
+   "components": {
+    "drain": 0.4177,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0779
+   },
+   "drain_pct": 0.9447,
+   "peak_reserve_usd": 21760.5849,
+   "reserve_usd": 1202.4064,
+   "reserve_corrupt": false,
+   "observed_days": 2.54,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 21888,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 94.5% from peak $21,761"
+   ],
+   "caveats": [
+    "only 2.5 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "HCJQeigNKtXYAhtaTUnBQVdhePZcJ923xT1yijvhFVad",
+   "name": "ALM / SOL",
+   "status": "dying",
+   "coffin_score": 0.7155,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0755
+   },
+   "drain_pct": 0.9784,
+   "peak_reserve_usd": 67984.3305,
+   "reserve_usd": 1470.3256,
+   "reserve_corrupt": false,
+   "observed_days": 3.24,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 21294,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 97.8% from peak $67,984"
+   ],
+   "caveats": [
+    "only 3.2 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "5Fes3xUQwhako97rHX6cc8aHRUEfu47UVHQ2swYXF6xz",
+   "name": "Speed / SOL",
+   "status": "dying",
+   "coffin_score": 0.7154,
+   "components": {
+    "drain": 0.4168,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0786
+   },
+   "drain_pct": 0.9427,
+   "peak_reserve_usd": 19598.4626,
+   "reserve_usd": 1122.949,
+   "reserve_corrupt": false,
+   "observed_days": 0.4,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 43379,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 94.3% from peak $19,598"
+   ],
+   "caveats": [
+    "only 0.4 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "72pSVkttv6zbPE9MEGnSoscDwA1bSeDnxsavGN6y4phu",
+   "name": "CALYPSO / SOL",
+   "status": "dying",
+   "coffin_score": 0.7154,
+   "components": {
+    "drain": 0.4181,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0773
+   },
+   "drain_pct": 0.9458,
+   "peak_reserve_usd": 23262.2923,
+   "reserve_usd": 1261.8346,
+   "reserve_corrupt": false,
+   "observed_days": 0.27,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 31810,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 94.6% from peak $23,262"
+   ],
+   "caveats": [
+    "only 0.3 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "7ikXupr4buS8NrYn7mK1v6igwSCN3muQMFSTSgt9saFi",
+   "name": "AU79 / SOL",
+   "status": "dying",
+   "coffin_score": 0.7154,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0754
+   },
+   "drain_pct": 0.9993,
+   "peak_reserve_usd": 1998347.5765,
+   "reserve_usd": 1482.6572,
+   "reserve_corrupt": false,
+   "observed_days": 2.7,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 20298,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 99.9% from peak $1,998,348"
+   ],
+   "caveats": [
+    "only 2.7 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "99mYwu2syFqQ2BgHJddbtajikHGBKhGuYvAybMT9SUNo",
+   "name": "FOOL / SOL",
+   "status": "dying",
+   "coffin_score": 0.7154,
+   "components": {
+    "drain": 0.42,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0754
+   },
+   "drain_pct": 0.9665,
+   "peak_reserve_usd": 44374.3,
+   "reserve_usd": 1485.9616,
+   "reserve_corrupt": false,
+   "observed_days": 1.23,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 22726,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 96.7% from peak $44,374"
+   ],
+   "caveats": [
+    "only 1.2 days of observation; trend is weak"
+   ]
+  },
+  {
+   "address": "4RLTAZp37cxrx1Lj5fo1gZn6vWf9PoS8CWVMMBbJBubR",
+   "name": "NAUGHTY / SOL",
+   "status": "dying",
+   "coffin_score": 0.7153,
+   "components": {
+    "drain": 0.4188,
+    "velocity": 0.22,
+    "silence": 0.0,
+    "dust": 0.0765
+   },
+   "drain_pct": 0.9472,
+   "peak_reserve_usd": 25540.7118,
+   "reserve_usd": 1347.3933,
+   "reserve_corrupt": false,
+   "observed_days": 3.24,
+   "history_days": null,
+   "oldest_candle_at": null,
+   "silent_hours": null,
+   "tx_h24": 20127,
+   "dex": "pumpswap",
+   "price_drawdown": null,
+   "zero_volume_days": null,
+   "candle_count": null,
+   "reasons": [
+    "liquidity down 94.7% from peak $25,541"
+   ],
+   "caveats": [
+    "only 3.2 days of observation; trend is weak"
+   ]
+  }
+ ],
+ "pool_census": {
+  "censused": 5981,
+  "no_reserve_data": 235,
+  "no_reserve_names": [
+   "$ANSBULL / SOL",
+   "$AURA / SOL",
+   "$Dolphin / SOL",
+   "$HAVOC / SOL",
+   "$LBT / SOL",
+   "$LOAD / SOL",
+   "$Lambru / SOL",
+   "$MFRG / SOL",
+   "$Novavit / SOL",
+   "20M VIEWS / SOL",
+   "ADCN / SOL",
+   "AI / SOL",
+   "ALM / SOL",
+   "ANT / SOL",
+   "ASTRA / SOL",
+   "ActX / SOL",
+   "Alisa / SOL",
+   "B / ALPHABET",
+   "BABA / SOL",
+   "BBB / SOL",
+   "BBC / SOL",
+   "BEAT / SOL",
+   "BEET / BEAT",
+   "BILLY / SOL",
+   "BITTY / SOL",
+   "BOB / SOL",
+   "BPCATE / SOL",
+   "BRASIL / SOL",
+   "BREAD / SOL",
+   "BROK / SOL",
+   "BTC 50K / SOL",
+   "BTCH / WBTC",
+   "BUTTCRACK / SOL",
+   "BUZZ / SOL",
+   "BZK / SOL",
+   "BetOnBlak / SOL",
+   "BigCat / SOL",
+   "Bitpool / SOL",
+   "Brilliant / SOL",
+   "BrokeOtter / SOL",
+   "Bumpfun / SOL",
+   "CALL / SOL",
+   "CAR / SOL",
+   "CARROT / SOL",
+   "CASH / USDC",
+   "CENTED / SOL",
+   "CHAD / SOL",
+   "CHAROC / SOL",
+   "CHILLDOG / RBLX",
+   "COFFEE / SOL",
+   "CORE / SOL",
+   "CUPBTC / SOL",
+   "Calm / SOL",
+   "ChibaCorgi / SOL",
+   "Clovis / SOL",
+   "DAILL / SOL",
+   "DBOSS / SOL",
+   "DEAL / SOL",
+   "DEBTCOIN / SOL",
+   "DERP / SOL",
+   "DOG / SOL",
+   "DOOYET / SOL",
+   "DSKATE / WBTC",
+   "ELIZABETH / SOL",
+   "ELON / SOL",
+   "ENDGAME / SOL",
+   "Egypt / SOL",
+   "FACTORY / PUMP",
+   "FACTORY / SOL",
+   "FAIR / SOL",
+   "FERSPE / SOL",
+   "FOMO / SOL",
+   "FOMOCAT / SOL",
+   "FSD INSANE / SOL",
+   "FUCK / SOL",
+   "Fox / SOL",
+   "GLD / SOL",
+   "GM / SOL",
+   "GNOME / SOL",
+   "GOAT / SOL",
+   "GWILLA / SOL",
+   "Gaytes / SOL",
+   "HALH / SOL",
+   "HANS / SOL",
+   "HAPPYKUN / SOL",
+   "HB / SOL",
+   "HO HO HOLD / SOL",
+   "HUNTER / PUMP",
+   "INUX / SOL",
+   "JACK / SOL",
+   "JCAT / SOL",
+   "JTTW / SOL",
+   "JUMP / SOL",
+   "Jhippo / SOL",
+   "JitoSOL / SOL",
+   "KIOSK / SOL",
+   "Kiwioff / SOL",
+   "LHS / SOL",
+   "LMAO / SOL",
+   "LaMisery / SOL",
+   "Longevity / SOL",
+   "MACKEM / SOL",
+   "MAYHEM G / SOL",
+   "MCH / SOL",
+   "MCM / PUMP",
+   "MGOAT / SOL",
+   "MOONCAT / SOL",
+   "MOONCOIN / SOL",
+   "MOSSL / SOL",
+   "MOTY / SOL",
+   "Manipulator / PUMP",
+   "Maple / SOL",
+   "Mog / SOL",
+   "MoonaLisa / SOL",
+   "NEG / SOL",
+   "NFA / SOL",
+   "NIMBUS / SOL",
+   "NSB / SOL",
+   "Naturtle / SOL",
+   "Neymar / SOL",
+   "ONE / SOL",
+   "ORB / SOL",
+   "OTCHY / SOL",
+   "OTTER / SOL",
+   "OWED / SOL",
+   "Once / SOL",
+   "PRDX / USDC",
+   "PUNCH / SOL",
+   "Punch / SOL",
+   "QOGE / SOL",
+   "QPEPE / WBTC",
+   "QUANTCAT / SOL",
+   "Qrog / SOL",
+   "RISKYGIGA / GIGA",
+   "RISKYGIGA / SOL",
+   "RRR / SOL",
+   "RTM / SOL",
+   "Rentcoin / SOL",
+   "SATOSHI / WBTC",
+   "SAVPIR / SOL",
+   "SCRVAN / SOL",
+   "SHINYFRO / SOL",
+   "SHINYTIG / SOL",
+   "SMARTY / SOL",
+   "SOLQUEEN / SOL",
+   "SOOTS / SOL",
+   "SS / SOL",
+   "STARSHIP / SOL",
+   "SWIPR / SOL",
+   "SirMeow / SOL",
+   "Starhog / SOL",
+   "Starknet / SOL",
+   "Suea / SOL",
+   "SwaG / SOL",
+   "TACO / SOL",
+   "TIX / RBLX",
+   "TOAD / SOL",
+   "TPSNE / SOL",
+   "TRIPLEB / SOL",
+   "Tazer / SOL",
+   "Togi / SOL",
+   "UNIDAWG / SOL",
+   "USAD / USDT",
+   "USDG / USDC",
+   "USDT / USDC",
+   "VAMP / SOL",
+   "VELOZ / SOL",
+   "VINPETROL / SOL",
+   "WAGMI / SOL",
+   "WALTUH / SOL",
+   "WEEDLEDIK / SOL",
+   "WEIRDCAT / SOL",
+   "WEN / SOL",
+   "WHACK / SOL",
+   "WISH / SOL",
+   "WIWI / SOL",
+   "WORK / SOL",
+   "ZDOG / SOL",
+   "ZETA / USDC",
+   "ZETANITE / ZETA",
+   "ber / SOL",
+   "btcball / SOL",
+   "can / SOL",
+   "cap / SOL",
+   "cayenne / SOL",
+   "cbBTC / WBTC",
+   "clav / SOL",
+   "cloudy / SOL",
+   "cup / SOL",
+   "dogbaton / SOL",
+   "heart / SOL",
+   "horses / PUMP",
+   "house / SOL",
+   "mayheem / SOL",
+   "op cat / SOL",
+   "pikachu / SOL",
+   "pruple / SOL",
+   "punchwork / Punch",
+   "satoshi / WBTC",
+   "scatology / SOL",
+   "sol / SOL",
+   "song / SOL",
+   "trench / SOL",
+   "wind / SOL",
+   "zAc / SOL",
+   "\u202ePMUQ / SOL",
+   "\u20aa / SOL",
+   "\u30cb\u30fc\u30ca / SOL",
+   "\u30e2\u30a8 / SOL",
+   "\u4eba\u5c71\u4eba\u6d77 / SOL",
+   "\u6881\u6770\u8d22 / SOL",
+   "\ud83d\udc34 / SOL"
+  ],
+  "unproven": 1602,
+  "rankable": 4144,
+  "below_floor": 3853,
+  "floor": 0.1,
+  "shown": 60,
+  "truncated": 231,
+  "limit": 60
+ },
+ "observation_hours": 77.59,
+ "observation_gap_hours": 0.25,
+ "observation_samples": 264,
+ "observation_cadence_hours": 0.25,
+ "history_cap_days": 183,
+ "censused": {
+  "pools": 5981,
+  "alive": 5981,
+  "dead": 0,
+  "snapshots": 41576,
+  "reports": 301
+ },
+ "anchor": {
+  "digest": "02e7ca7fe9882809a09f5f3ae2b93e8bc525c1794b863ca50a2b34caf55091dc",
+  "signature": "5CmBzXpgjLD8gQSsWnruRM4wMAhpAqQiJsReFXUyyn4hD7GUyAS8dkVnfnbJtqkRCixPRSqqzJ6MnEBZZa8sn6st",
+  "explorer": "https://explorer.solana.com/tx/5CmBzXpgjLD8gQSsWnruRM4wMAhpAqQiJsReFXUyyn4hD7GUyAS8dkVnfnbJtqkRCixPRSqqzJ6MnEBZZa8sn6st?cluster=devnet"
+ },
+ "capabilities": {
+  "onchain_anomaly_feed": true,
+  "death_prediction": false,
+  "note": "Scores rank suspicion from liquidity drain and trading silence. No causal model of death is claimed, and no price forecast is made."
+ },
+ "digest": "02e7ca7fe9882809a09f5f3ae2b93e8bc525c1794b863ca50a2b34caf55091dc"
+}
